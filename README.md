@@ -1,5 +1,9 @@
 # NJ power outage archiver
 
+![Latest NJ outage map](data/latest_map.svg)
+
+*The map updates on every run. Open [data/latest_map.svg](data/latest_map.svg) and hover over a county to see its numbers.*
+
 Every 15 minutes this saves county-level customer outage counts from New Jersey's four investor-owned utilities:
 
 | ID | Utility | Source |
@@ -19,7 +23,7 @@ The script writes one folder per month under `data/`:
 - `county_outages_by_utility.csv` has the same data split by utility. `customers_out_masked=1` means the utility hid a small count (ACE shows "<5" on its map). The stored number is the value the feed reported.
 - `errors.log` records any failed polls.
 
-The script also writes `data/latest_map.geojson`, which is replaced on every run. Open it on GitHub to see a map of NJ counties colored by percent of customers out. Click a county to see its numbers. Gray means no data came in for that county on the last run. This needs `nj_counties.geojson` (county boundaries from the US Census, through Plotly's datasets) in the same folder as the script.
+The script also writes `data/latest_map.svg`, which is replaced on every run and shown at the top of this page. It's a county map colored by percent of customers out, with a table of counties. Gray means no data came in for that county on the last run. `data/latest_map.geojson` holds the same numbers for use in GIS tools such as QGIS. This needs `nj_counties.geojson` (county boundaries from the US Census, through Plotly's datasets) in the same folder as the script.
 
 If a utility fails on a run, that run's county totals will be missing its customers. Check `utilities_reporting` before comparing runs.
 

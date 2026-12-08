@@ -308,6 +308,101 @@ def write_map(out_dir, totals, ts):
         json.dump({"type": "FeatureCollection", "features": features}, f, separators=(",", ":"))
 
 
+def _esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _eastern(now):
+    try:
+        from zoneinfo import ZoneInfo
+        return now.astimezone(ZoneInfo("America/New_York")).strftime("%b %d, %Y %I:%M %p ET")
+    except Exception:  # noqa: BLE001
+        return now.strftime("%b %d, %Y %H:%M UTC")
+
+
+def _pct_label(pct):
+    return "<0.01" if 0 < pct < 0.01 else f"{pct:.2f}"
+
+
+def write_svg_map(out_dir, totals, now):
+    """Write data/latest_map.svg: colored county map, legend and county table."""
+    import math
+    if not os.path.exists(COUNTY_SHAPES):
+        return
+    with open(COUNTY_SHAPES, encoding="utf-8") as f:
+        shapes = json.load(f)
+    by_county = {r["county"]: r for r in totals}
+
+    # Simple projection: longitude scaled by cos(latitude) so NJ isn't squashed.
+    lon0, lon1, lat0, lat1 = -75.62, -73.88, 38.90, 41.38
+    k = math.cos(math.radians(40.1))
+    map_w, pad, top = 400, 20, 70
+    scale = map_w / ((lon1 - lon0) * k)
+    map_h = (lat1 - lat0) * scale
+
+    def xy(pt):
+        return (pad + (pt[0] - lon0) * k * scale, top + (lat1 - pt[1]) * scale)
+
+    paths = []
+    for feat in shapes["features"]:
+        county = feat["properties"]["county"]
+        geom = feat["geometry"]
+        polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+        d = ""
+        for poly in polys:
+            for ring in poly:
+                pts = [xy(p) for p in ring]
+                d += "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z"
+        r = by_county.get(county)
+        if r and r["customers_served"]:
+            color, _ = _map_color(float(r["pct_out"] or 0))
+            tip = f"{county.title()}: {r['customers_out']:,} out of {r['customers_served']:,} ({float(r['pct_out'] or 0):.2f}%)"
+        else:
+            color, tip = "#bdbdbd", f"{county.title()}: no data this run"
+        paths.append(f'<path d="{d}" fill="{color}" stroke="#ffffff" stroke-width="1">'
+                     f'<title>{_esc(tip)}</title></path>')
+
+    width = pad + map_w + 40 + 300
+    height = int(max(top + map_h + pad, 640))
+    px = pad + map_w + 40  # right panel x
+    total_out = sum(r["customers_out"] for r in totals)
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" font-family="Helvetica, Arial, sans-serif">',
+        f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
+        f'<text x="{pad}" y="32" font-size="22" font-weight="bold" fill="#222">NJ power outages by county</text>',
+        f'<text x="{pad}" y="54" font-size="13" fill="#555">{_esc(_eastern(now))} · '
+        f'{total_out:,} customers out statewide (PSE&amp;G, JCP&amp;L, ACE, RECO)</text>',
+        *paths,
+        f'<text x="{px}" y="{top + 8}" font-size="14" font-weight="bold" fill="#222">% of customers out</text>',
+    ]
+    y = top + 22
+    for _, color, label in MAP_SCALE:
+        parts.append(f'<rect x="{px}" y="{y}" width="16" height="12" fill="{color}" stroke="#999" stroke-width=".5"/>')
+        parts.append(f'<text x="{px + 24}" y="{y + 10}" font-size="12" fill="#333">{label}</text>')
+        y += 18
+    parts.append(f'<rect x="{px}" y="{y}" width="16" height="12" fill="#bdbdbd"/>')
+    parts.append(f'<text x="{px + 24}" y="{y + 10}" font-size="12" fill="#333">No data this run</text>')
+
+    y += 38
+    parts.append(f'<text x="{px}" y="{y}" font-size="12" font-weight="bold" fill="#222">County</text>')
+    parts.append(f'<text x="{px + 190}" y="{y}" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Out</text>')
+    parts.append(f'<text x="{px + 260}" y="{y}" font-size="12" font-weight="bold" fill="#222" text-anchor="end">%</text>')
+    y += 6
+    rows = sorted(by_county.values(), key=lambda r: (-r["customers_out"], r["county"]))
+    for r in rows:
+        y += 18
+        color, _ = _map_color(float(r["pct_out"] or 0))
+        parts.append(f'<rect x="{px}" y="{y - 10}" width="10" height="10" fill="{color}"/>')
+        parts.append(f'<text x="{px + 16}" y="{y}" font-size="12" fill="#333">{_esc(r["county"].title())}</text>')
+        parts.append(f'<text x="{px + 190}" y="{y}" font-size="12" fill="#333" text-anchor="end">{r["customers_out"]:,}</text>')
+        parts.append(f'<text x="{px + 260}" y="{y}" font-size="12" fill="#333" text-anchor="end">{_esc(_pct_label(float(r["pct_out"] or 0)))}</text>')
+    parts.append("</svg>")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "latest_map.svg"), "w", encoding="utf-8") as f:
+        f.write("\n".join(parts))
+
+
 def run(out_dir, save_raw=False, utilities=UTILITIES, now=None):
     now = now or datetime.now(timezone.utc)
     ts = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -338,6 +433,7 @@ def run(out_dir, save_raw=False, utilities=UTILITIES, now=None):
         totals = county_totals(detail, ts)
         append_csv(os.path.join(month_dir, "county_outages_nj.csv"), TOTAL_FIELDS, totals)
         write_map(out_dir, totals, ts)
+        write_svg_map(out_dir, totals, now)
     if errors:
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "errors.log"), "a", encoding="utf-8") as f:
