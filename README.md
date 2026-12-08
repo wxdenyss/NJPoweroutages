@@ -1,67 +1,67 @@
-# NJ power outage archiver
+# Northeast & Mid-Atlantic power outage archiver
 
-![Latest NJ outage map](data/latest_map.svg)
+![Latest regional outage map](data/maps/region.svg)
 
-*The map updates on every run. Open [data/latest_map.svg](data/latest_map.svg) and hover over a county to see its numbers.*
+**State maps:** [Maine](data/maps/ME.svg) · [New Hampshire](data/maps/NH.svg) · [Vermont](data/maps/VT.svg) · [Massachusetts](data/maps/MA.svg) · [Rhode Island](data/maps/RI.svg) · [Connecticut](data/maps/CT.svg) · [New York](data/maps/NY.svg) · [New Jersey](data/maps/NJ.svg) · [Pennsylvania](data/maps/PA.svg) · [Delaware](data/maps/DE.svg) · [Maryland & DC](data/maps/MD.svg)
 
-Every 15 minutes this saves county-level customer outage counts from New Jersey's four investor-owned utilities:
+Every 15 minutes this collects customer outage counts from the public outage maps of the region's major electric utilities, converts them to county level, and saves them here. Open a map and hover over a county to see its numbers.
 
-| ID | Utility | Source |
-|----|---------|--------|
-| PSEG | PSE&G | Kubra StormCenter (outagecenter.pseg.com) |
-| JCPL | Jersey Central Power & Light | Kubra StormCenter (outages-nj.firstenergycorp.com) |
-| ACE | Atlantic City Electric | Kubra StormCenter (atlanticcityelectric.com outage map) |
-| RECO | Rockland Electric (O&R) | Legacy Kubra files (outagemap.oru.com) |
+## Utilities covered (20 feeds)
 
-Not covered: municipal utilities (for example Vineland, Butler, Madison) and Sussex Rural Electric Co-op. Together they serve a small share of NJ customers.
+| State | Utilities |
+|---|---|
+| NJ | PSE&G, JCP&L, Atlantic City Electric, Rockland Electric |
+| NY | Con Edison, National Grid, PSEG Long Island, Central Hudson, Orange & Rockland |
+| PA | PECO, PPL, FirstEnergy PA (Met-Ed, Penelec, Penn Power, West Penn) |
+| MD / DC | BGE, Pepco, Delmarva, Potomac Edison |
+| DE | Delmarva |
+| MA | National Grid, Eversource |
+| CT | Eversource |
+| NH | Eversource |
+| VT | Green Mountain Power |
+| ME | Versant Power |
+| RI | Rhode Island Energy |
 
-## Output
+**Not covered:**
+- NYSEG, RG&E, Central Maine Power and United Illuminating. Their parent company's outage data requires an access key.
+- Duquesne Light (Pittsburgh), Unitil and Liberty. Their maps use systems I couldn't confirm a usable feed for.
+- Co-ops and municipal utilities.
 
-The script writes one folder per month under `data/`:
+Counties served mainly by these utilities show as gray ("no data") or will undercount. That includes much of upstate NY around Rochester and Binghamton, southern Maine, New Haven, and Pittsburgh.
 
-- `county_outages_nj.csv` has one row per county per poll. It adds up all utilities serving that county: `customers_out`, `customers_served`, `pct_out`, and `utilities_reporting`.
-- `county_outages_by_utility.csv` has the same data split by utility. `customers_out_masked=1` means the utility hid a small count (ACE shows "<5" on its map). The stored number is the value the feed reported.
-- `errors.log` records any failed polls.
+## Output files
 
-The script also writes `data/latest_map.svg`, which is replaced on every run and shown at the top of this page. It's a county map colored by percent of customers out, with a table of counties. Gray means no data came in for that county on the last run. `data/latest_map.geojson` holds the same numbers for use in GIS tools such as QGIS. This needs `nj_counties.geojson` (county boundaries from the US Census, through Plotly's datasets) in the same folder as the script.
+| File | What it is |
+|---|---|
+| `data/YYYY/MM/YYYY-MM-DD.csv` | Each run's counties **with outages**, all utilities added up |
+| `data/YYYY/MM/YYYY-MM-DD_by_utility.csv` | The same, split by utility |
+| `data/YYYY/MM/runs.csv` | Every utility on every run: ok or FAILED, with the error |
+| `data/latest.csv` | Every covered county from the latest run, including zeros |
+| `data/maps/*.svg` | The maps |
+| `data/reference/` | Lookup tables the script builds and maintains (see below) |
 
-If a utility fails on a run, that run's county totals will be missing its customers. Check `utilities_reporting` before comparing runs.
+The daily files only list counties with at least one customer out, which keeps the repo small. A county missing from a run had 0 outages, as long as its utilities show `ok` in `runs.csv` for that run.
 
-With `--save-raw`, the script also keeps the gzipped raw feed responses under `data/raw/`. This roughly adds 1–2 GB a year, which is too big for a GitHub repo, so use it only on your own machine or a server.
+Columns:
+- `partial=1` means a utility serving that county failed on that run, so the number is too low.
+- `customers_out_masked=1` means the utility hid a small count; Atlantic City Electric and PSEG Long Island show "<5".
 
-## Option A: GitHub Actions (free, no computer needed)
+## How counties are worked out
 
-1. Create a new GitHub repository (private is fine) and upload these files, including `.github/workflows/poll.yml`.
-2. Go to **Settings → Actions → General → Workflow permissions** and choose **Read and write permissions**.
-3. Go to the **Actions** tab, open **Poll NJ outages**, and click **Run workflow** to test it. Check that `data/` appears in the repo.
+- Most utilities report by county directly.
+- Eversource and Green Mountain Power report by town. The script maps each town to its county using the Census Bureau's list of towns, which it downloads once into `data/reference/town_county.csv`.
+- Town or county names that can't be matched are listed in `data/reference/unmatched_names.csv`. If that file fills up, those names need adding to the lookup.
+- Some feeds (PPL, for example) only list counties that currently have outages. `data/reference/coverage.json` remembers which counties each utility serves, so those counties correctly show 0 instead of "no data".
+- Connecticut uses its 8 historical counties, not the 2022 planning regions.
 
-After that it runs on its own. If any utility fails, the run is marked failed, and GitHub emails you by default.
+## When a utility breaks
 
-Things to know:
-- GitHub often delays scheduled runs by 5–20 minutes when it's busy, and sometimes skips them. Each row has its own timestamp, so you can see where the gaps are.
-- GitHub turns off scheduled workflows in public repos after 60 days with no activity. The data commits count as activity, so this normally isn't a problem.
+Utilities change their maps from time to time. Check `runs.csv` or `data/errors.log` to see which one failed. For Kubra-based maps (most of them), open the utility's outage map in Chrome and press F12. Go to Network, reload the page, and find the request containing `stormcenters/<id>/views/<id>/currentState`. Copy those two IDs into that utility's entry in `UTILITIES` in `poll_outages.py`.
 
-## Option B: your own computer or server
-
-Requires Python 3.8 or newer. There are no packages to install.
+## Running it on your own computer
 
 ```bash
-python3 poll_outages.py --out data --save-raw
+python3 poll_outages.py --out data
 ```
 
-To run it every 15 minutes with cron (Mac/Linux), use `crontab -e`:
-
-```
-*/15 * * * * cd /path/to/nj-outage-archiver && /usr/bin/python3 poll_outages.py --save-raw >> poll.log 2>&1
-```
-
-On Windows, create a Task Scheduler task that repeats every 15 minutes.
-
-## When it breaks
-
-Utilities sometimes move their maps. If a utility starts failing:
-
-1. Open its outage map in Chrome and press F12. Go to Network, choose Fetch/XHR, and reload the page.
-2. For Kubra maps, find the request containing `stormcenters/<id>/views/<id>/currentState`. Copy those two IDs into `UTILITIES` in `poll_outages.py`.
-
-Set the `OUTAGE_ARCHIVER_UA` environment variable to a User-Agent that includes your contact info. Keep the 15-minute interval. The utilities' own data only updates about that often anyway.
+Requires Python 3.9 or newer. There are no packages to install.
