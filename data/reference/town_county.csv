@@ -1,0 +1,1604 @@
+state,town,county_fips
+ME,Auburn city,23001
+ME,Durham town,23001
+ME,Greene town,23001
+ME,Leeds town,23001
+ME,Lewiston city,23001
+ME,Lisbon town,23001
+ME,Livermore town,23001
+ME,Livermore Falls town,23001
+ME,Mechanic Falls town,23001
+ME,Minot town,23001
+ME,Poland town,23001
+ME,Sabattus town,23001
+ME,Turner town,23001
+ME,Wales town,23001
+ME,Allagash town,23003
+ME,Amity town,23003
+ME,Ashland town,23003
+ME,Bancroft UT,23003
+ME,Blaine town,23003
+ME,Bridgewater town,23003
+ME,Caribou city,23003
+ME,Castle Hill town,23003
+ME,Caswell town,23003
+ME,Central Aroostook UT,23003
+ME,Chapman town,23003
+ME,Connor UT,23003
+ME,Crystal town,23003
+ME,Cyr plantation,23003
+ME,Dyer Brook town,23003
+ME,Eagle Lake town,23003
+ME,Easton town,23003
+ME,Fort Fairfield town,23003
+ME,Fort Kent town,23003
+ME,Frenchville town,23003
+ME,Garfield plantation,23003
+ME,Glenwood plantation,23003
+ME,Grand Isle town,23003
+ME,Hamlin town,23003
+ME,Hammond town,23003
+ME,Haynesville town,23003
+ME,Hersey town,23003
+ME,Hodgdon town,23003
+ME,Houlton town,23003
+ME,Island Falls town,23003
+ME,Limestone town,23003
+ME,Linneus town,23003
+ME,Littleton town,23003
+ME,Ludlow town,23003
+ME,Macwahoc plantation,23003
+ME,Madawaska town,23003
+ME,Mapleton town,23003
+ME,Mars Hill town,23003
+ME,Masardis town,23003
+ME,Merrill town,23003
+ME,Monticello town,23003
+ME,Moro plantation,23003
+ME,Nashville plantation,23003
+ME,New Canada town,23003
+ME,New Limerick town,23003
+ME,New Sweden town,23003
+ME,Northwest Aroostook UT,23003
+ME,Oakfield town,23003
+ME,Orient town,23003
+ME,Penobscot Indian Island Reservation,23003
+ME,Perham town,23003
+ME,Portage Lake town,23003
+ME,Presque Isle city,23003
+ME,Reed plantation,23003
+ME,St. Agatha town,23003
+ME,St. Francis town,23003
+ME,St. John plantation,23003
+ME,Sherman town,23003
+ME,Smyrna town,23003
+ME,South Aroostook UT,23003
+ME,Square Lake UT,23003
+ME,Stockholm town,23003
+ME,Van Buren town,23003
+ME,Wade town,23003
+ME,Wallagrass town,23003
+ME,Washburn town,23003
+ME,Westfield town,23003
+ME,Westmanland town,23003
+ME,Weston town,23003
+ME,Winterville plantation,23003
+ME,Woodland town,23003
+ME,Baldwin town,23005
+ME,Bridgton town,23005
+ME,Brunswick town,23005
+ME,Cape Elizabeth town,23005
+ME,Casco town,23005
+ME,Chebeague Island town,23005
+ME,Cumberland town,23005
+ME,Falmouth town,23005
+ME,Freeport town,23005
+ME,Frye Island town,23005
+ME,Gorham town,23005
+ME,Gray town,23005
+ME,Harpswell town,23005
+ME,Harrison town,23005
+ME,Long Island town,23005
+ME,Naples town,23005
+ME,New Gloucester town,23005
+ME,North Yarmouth town,23005
+ME,Portland city,23005
+ME,Pownal town,23005
+ME,Raymond town,23005
+ME,Scarborough town,23005
+ME,Sebago town,23005
+ME,South Portland city,23005
+ME,Standish town,23005
+ME,Westbrook city,23005
+ME,Windham town,23005
+ME,Yarmouth town,23005
+ME,Avon town,23007
+ME,Carrabassett Valley town,23007
+ME,Carthage town,23007
+ME,Chesterville town,23007
+ME,Coplin plantation,23007
+ME,Dallas plantation,23007
+ME,East Central Franklin UT,23007
+ME,Eustis town,23007
+ME,Farmington town,23007
+ME,Industry town,23007
+ME,Jay town,23007
+ME,Kingfield town,23007
+ME,New Sharon town,23007
+ME,New Vineyard town,23007
+ME,North Franklin UT,23007
+ME,Phillips town,23007
+ME,Rangeley town,23007
+ME,Rangeley plantation,23007
+ME,Sandy River plantation,23007
+ME,South Franklin UT,23007
+ME,Strong town,23007
+ME,Temple town,23007
+ME,Weld town,23007
+ME,West Central Franklin UT,23007
+ME,Wilton town,23007
+ME,Wyman UT,23007
+ME,Amherst town,23009
+ME,Aurora town,23009
+ME,Bar Harbor town,23009
+ME,Blue Hill town,23009
+ME,Brooklin town,23009
+ME,Brooksville town,23009
+ME,Bucksport town,23009
+ME,Castine town,23009
+ME,Central Hancock UT,23009
+ME,Cranberry Isles town,23009
+ME,Dedham town,23009
+ME,Deer Isle town,23009
+ME,Eastbrook town,23009
+ME,East Hancock UT,23009
+ME,Ellsworth city,23009
+ME,Franklin town,23009
+ME,Frenchboro town,23009
+ME,Gouldsboro town,23009
+ME,Great Pond town,23009
+ME,Hancock town,23009
+ME,Lamoine town,23009
+ME,Mariaville town,23009
+ME,Marshall Island UT,23009
+ME,Mount Desert town,23009
+ME,Northwest Hancock UT,23009
+ME,Orland town,23009
+ME,Osborn town,23009
+ME,Otis town,23009
+ME,Penobscot town,23009
+ME,Sedgwick town,23009
+ME,Sorrento town,23009
+ME,Southwest Harbor town,23009
+ME,Stonington town,23009
+ME,Sullivan town,23009
+ME,Surry town,23009
+ME,Swans Island town,23009
+ME,Tremont town,23009
+ME,Trenton town,23009
+ME,Verona Island town,23009
+ME,Waltham town,23009
+ME,Winter Harbor town,23009
+ME,Albion town,23011
+ME,Augusta city,23011
+ME,Belgrade town,23011
+ME,Benton town,23011
+ME,Chelsea town,23011
+ME,China town,23011
+ME,Clinton town,23011
+ME,Farmingdale town,23011
+ME,Fayette town,23011
+ME,Gardiner city,23011
+ME,Hallowell city,23011
+ME,Litchfield town,23011
+ME,Manchester town,23011
+ME,Monmouth town,23011
+ME,Mount Vernon town,23011
+ME,Oakland town,23011
+ME,Pittston town,23011
+ME,Randolph town,23011
+ME,Readfield town,23011
+ME,Rome town,23011
+ME,Sidney town,23011
+ME,Unity UT,23011
+ME,Vassalboro town,23011
+ME,Vienna town,23011
+ME,Waterville city,23011
+ME,Wayne town,23011
+ME,West Gardiner town,23011
+ME,Windsor town,23011
+ME,Winslow town,23011
+ME,Winthrop town,23011
+ME,Appleton town,23013
+ME,Camden town,23013
+ME,Criehaven UT,23013
+ME,Cushing town,23013
+ME,Friendship town,23013
+ME,Hope town,23013
+ME,Isle au Haut town,23013
+ME,Matinicus Isle plantation,23013
+ME,Muscle Ridge Islands UT,23013
+ME,North Haven town,23013
+ME,Owls Head town,23013
+ME,Rockland city,23013
+ME,Rockport town,23013
+ME,St. George town,23013
+ME,South Thomaston town,23013
+ME,Thomaston town,23013
+ME,Union town,23013
+ME,Vinalhaven town,23013
+ME,Warren town,23013
+ME,Washington town,23013
+ME,Alna town,23015
+ME,Boothbay town,23015
+ME,Boothbay Harbor town,23015
+ME,Bremen town,23015
+ME,Bristol town,23015
+ME,Damariscotta town,23015
+ME,Dresden town,23015
+ME,Edgecomb town,23015
+ME,Hibberts gore,23015
+ME,Jefferson town,23015
+ME,Louds Island UT,23015
+ME,Monhegan plantation,23015
+ME,Newcastle town,23015
+ME,Nobleboro town,23015
+ME,Somerville town,23015
+ME,South Bristol town,23015
+ME,Southport town,23015
+ME,Waldoboro town,23015
+ME,Westport Island town,23015
+ME,Whitefield town,23015
+ME,Wiscasset town,23015
+ME,Andover town,23017
+ME,Bethel town,23017
+ME,Brownfield town,23017
+ME,Buckfield town,23017
+ME,Byron town,23017
+ME,Canton town,23017
+ME,Denmark town,23017
+ME,Dixfield town,23017
+ME,Fryeburg town,23017
+ME,Gilead town,23017
+ME,Greenwood town,23017
+ME,Hanover town,23017
+ME,Hartford town,23017
+ME,Hebron town,23017
+ME,Hiram town,23017
+ME,Lincoln plantation,23017
+ME,Lovell town,23017
+ME,Magalloway plantation,23017
+ME,Mexico town,23017
+ME,Milton UT,23017
+ME,Newry town,23017
+ME,North Oxford UT,23017
+ME,Norway town,23017
+ME,Otisfield town,23017
+ME,Oxford town,23017
+ME,Paris town,23017
+ME,Peru town,23017
+ME,Porter town,23017
+ME,Roxbury town,23017
+ME,Rumford town,23017
+ME,South Oxford UT,23017
+ME,Stoneham town,23017
+ME,Stow town,23017
+ME,Sumner town,23017
+ME,Sweden town,23017
+ME,Upton town,23017
+ME,Waterford town,23017
+ME,West Paris town,23017
+ME,Woodstock town,23017
+ME,Alton town,23019
+ME,Argyle UT,23019
+ME,Bangor city,23019
+ME,Bradford town,23019
+ME,Bradley town,23019
+ME,Brewer city,23019
+ME,Burlington town,23019
+ME,Carmel town,23019
+ME,Carroll plantation,23019
+ME,Charleston town,23019
+ME,Chester town,23019
+ME,Clifton town,23019
+ME,Corinna town,23019
+ME,Corinth town,23019
+ME,Dexter town,23019
+ME,Dixmont town,23019
+ME,Drew plantation,23019
+ME,East Central Penobscot UT,23019
+ME,East Millinocket town,23019
+ME,Eddington town,23019
+ME,Edinburg town,23019
+ME,Enfield town,23019
+ME,Etna town,23019
+ME,Exeter town,23019
+ME,Garland town,23019
+ME,Glenburn town,23019
+ME,Greenbush town,23019
+ME,Hampden town,23019
+ME,Hermon town,23019
+ME,Holden town,23019
+ME,Howland town,23019
+ME,Hudson town,23019
+ME,Kenduskeag town,23019
+ME,Kingman UT,23019
+ME,Lagrange town,23019
+ME,Lakeville town,23019
+ME,Lee town,23019
+ME,Levant town,23019
+ME,Lincoln town,23019
+ME,Lowell town,23019
+ME,Mattawamkeag town,23019
+ME,Maxfield town,23019
+ME,Medway town,23019
+ME,Milford town,23019
+ME,Millinocket town,23019
+ME,Mount Chase town,23019
+ME,Newburgh town,23019
+ME,Newport town,23019
+ME,North Penobscot UT,23019
+ME,Old Town city,23019
+ME,Orono town,23019
+ME,Orrington town,23019
+ME,Passadumkeag town,23019
+ME,Patten town,23019
+ME,Penobscot Indian Island Reservation,23019
+ME,Plymouth town,23019
+ME,Prentiss UT,23019
+ME,Seboeis plantation,23019
+ME,Springfield town,23019
+ME,Stacyville town,23019
+ME,Stetson town,23019
+ME,Twombly Ridge UT,23019
+ME,Veazie town,23019
+ME,Webster plantation,23019
+ME,Whitney UT,23019
+ME,Winn town,23019
+ME,Woodville town,23019
+ME,Abbot town,23021
+ME,Beaver Cove town,23021
+ME,Blanchard UT,23021
+ME,Bowerbank town,23021
+ME,Brownville town,23021
+ME,Dover-Foxcroft town,23021
+ME,Greenville town,23021
+ME,Guilford town,23021
+ME,Kingsbury plantation,23021
+ME,Lake View plantation,23021
+ME,Medford town,23021
+ME,Milo town,23021
+ME,Monson town,23021
+ME,Northeast Piscataquis UT,23021
+ME,Northwest Piscataquis UT,23021
+ME,Parkman town,23021
+ME,Sangerville town,23021
+ME,Sebec town,23021
+ME,Shirley town,23021
+ME,Southeast Piscataquis UT,23021
+ME,Wellington town,23021
+ME,Willimantic town,23021
+ME,Arrowsic town,23023
+ME,Bath city,23023
+ME,Bowdoin town,23023
+ME,Bowdoinham town,23023
+ME,Georgetown town,23023
+ME,Perkins UT,23023
+ME,Phippsburg town,23023
+ME,Richmond town,23023
+ME,Topsham town,23023
+ME,West Bath town,23023
+ME,Woolwich town,23023
+ME,Anson town,23025
+ME,Athens town,23025
+ME,Bingham town,23025
+ME,Brighton plantation,23025
+ME,Cambridge town,23025
+ME,Canaan town,23025
+ME,Caratunk town,23025
+ME,Central Somerset UT,23025
+ME,Cornville town,23025
+ME,Dennistown plantation,23025
+ME,Detroit town,23025
+ME,Embden town,23025
+ME,Fairfield town,23025
+ME,Harmony town,23025
+ME,Hartland town,23025
+ME,Highland plantation,23025
+ME,Jackman town,23025
+ME,Madison town,23025
+ME,Mercer town,23025
+ME,Moose River town,23025
+ME,Moscow town,23025
+ME,New Portland town,23025
+ME,Norridgewock town,23025
+ME,Northeast Somerset UT,23025
+ME,Northwest Somerset UT,23025
+ME,Palmyra town,23025
+ME,Pittsfield town,23025
+ME,Pleasant Ridge plantation,23025
+ME,Ripley town,23025
+ME,St. Albans town,23025
+ME,Seboomook Lake UT,23025
+ME,Skowhegan town,23025
+ME,Smithfield town,23025
+ME,Solon town,23025
+ME,Starks town,23025
+ME,The Forks plantation,23025
+ME,West Forks plantation,23025
+ME,Belfast city,23027
+ME,Belmont town,23027
+ME,Brooks town,23027
+ME,Burnham town,23027
+ME,Frankfort town,23027
+ME,Freedom town,23027
+ME,Islesboro town,23027
+ME,Jackson town,23027
+ME,Knox town,23027
+ME,Liberty town,23027
+ME,Lincolnville town,23027
+ME,Monroe town,23027
+ME,Montville town,23027
+ME,Morrill town,23027
+ME,Northport town,23027
+ME,Palermo town,23027
+ME,Prospect town,23027
+ME,Searsmont town,23027
+ME,Searsport town,23027
+ME,Stockton Springs town,23027
+ME,Swanville town,23027
+ME,Thorndike town,23027
+ME,Troy town,23027
+ME,Unity town,23027
+ME,Waldo town,23027
+ME,Winterport town,23027
+ME,Addison town,23029
+ME,Alexander town,23029
+ME,Baileyville town,23029
+ME,Baring plantation,23029
+ME,Beals town,23029
+ME,Beddington town,23029
+ME,Calais city,23029
+ME,Charlotte town,23029
+ME,Cherryfield town,23029
+ME,Codyville plantation,23029
+ME,Columbia town,23029
+ME,Columbia Falls town,23029
+ME,Cooper town,23029
+ME,Crawford town,23029
+ME,Cutler town,23029
+ME,Danforth town,23029
+ME,Deblois town,23029
+ME,Dennysville town,23029
+ME,East Central Washington UT,23029
+ME,East Machias town,23029
+ME,Eastport city,23029
+ME,Grand Lake Stream plantation,23029
+ME,Harrington town,23029
+ME,Jonesboro town,23029
+ME,Jonesport town,23029
+ME,Lubec town,23029
+ME,Machias town,23029
+ME,Machiasport town,23029
+ME,Marshfield town,23029
+ME,Meddybemps town,23029
+ME,Milbridge town,23029
+ME,Northfield town,23029
+ME,North Washington UT,23029
+ME,Passamaquoddy Indian Township Reservation,23029
+ME,Passamaquoddy Pleasant Point Reservation,23029
+ME,Pembroke town,23029
+ME,Perry town,23029
+ME,Princeton town,23029
+ME,Robbinston town,23029
+ME,Roque Bluffs town,23029
+ME,Steuben town,23029
+ME,Talmadge town,23029
+ME,Topsfield town,23029
+ME,Vanceboro town,23029
+ME,Waite town,23029
+ME,Wesley town,23029
+ME,Whiting town,23029
+ME,Whitneyville town,23029
+ME,Acton town,23031
+ME,Alfred town,23031
+ME,Arundel town,23031
+ME,Berwick town,23031
+ME,Biddeford city,23031
+ME,Buxton town,23031
+ME,Cornish town,23031
+ME,Dayton town,23031
+ME,Eliot town,23031
+ME,Hollis town,23031
+ME,Kennebunk town,23031
+ME,Kennebunkport town,23031
+ME,Kittery town,23031
+ME,Lebanon town,23031
+ME,Limerick town,23031
+ME,Limington town,23031
+ME,Lyman town,23031
+ME,Newfield town,23031
+ME,North Berwick town,23031
+ME,Ogunquit town,23031
+ME,Old Orchard Beach town,23031
+ME,Parsonsfield town,23031
+ME,Saco city,23031
+ME,Sanford city,23031
+ME,Shapleigh town,23031
+ME,South Berwick town,23031
+ME,Waterboro town,23031
+ME,Wells town,23031
+ME,York town,23031
+NH,Alton town,33001
+NH,Barnstead town,33001
+NH,Belmont town,33001
+NH,Center Harbor town,33001
+NH,Gilford town,33001
+NH,Gilmanton town,33001
+NH,Laconia city,33001
+NH,Meredith town,33001
+NH,New Hampton town,33001
+NH,Sanbornton town,33001
+NH,Tilton town,33001
+NH,Albany town,33003
+NH,Bartlett town,33003
+NH,Brookfield town,33003
+NH,Chatham town,33003
+NH,Conway town,33003
+NH,Eaton town,33003
+NH,Effingham town,33003
+NH,Freedom town,33003
+NH,Hale's location,33003
+NH,Hart's Location town,33003
+NH,Jackson town,33003
+NH,Madison town,33003
+NH,Moultonborough town,33003
+NH,Ossipee town,33003
+NH,Sandwich town,33003
+NH,Tamworth town,33003
+NH,Tuftonboro town,33003
+NH,Wakefield town,33003
+NH,Wolfeboro town,33003
+NH,Alstead town,33005
+NH,Chesterfield town,33005
+NH,Dublin town,33005
+NH,Fitzwilliam town,33005
+NH,Gilsum town,33005
+NH,Harrisville town,33005
+NH,Hinsdale town,33005
+NH,Jaffrey town,33005
+NH,Keene city,33005
+NH,Marlborough town,33005
+NH,Marlow town,33005
+NH,Nelson town,33005
+NH,Richmond town,33005
+NH,Rindge town,33005
+NH,Roxbury town,33005
+NH,Stoddard town,33005
+NH,Sullivan town,33005
+NH,Surry town,33005
+NH,Swanzey town,33005
+NH,Troy town,33005
+NH,Walpole town,33005
+NH,Westmoreland town,33005
+NH,Winchester town,33005
+NH,Atkinson and Gilmanton Academy grant,33007
+NH,Beans grant,33007
+NH,Beans purchase,33007
+NH,Berlin city,33007
+NH,Cambridge township,33007
+NH,Carroll town,33007
+NH,Chandlers purchase,33007
+NH,Clarksville town,33007
+NH,Colebrook town,33007
+NH,Columbia town,33007
+NH,Crawfords purchase,33007
+NH,Cutts grant,33007
+NH,Dalton town,33007
+NH,Dixs grant,33007
+NH,Dixville township,33007
+NH,Dummer town,33007
+NH,Errol town,33007
+NH,Ervings location,33007
+NH,Gorham town,33007
+NH,Greens grant,33007
+NH,Hadleys purchase,33007
+NH,Jefferson town,33007
+NH,Kilkenny township,33007
+NH,Lancaster town,33007
+NH,Low and Burbanks grant,33007
+NH,Martins location,33007
+NH,Milan town,33007
+NH,Millsfield township,33007
+NH,Northumberland town,33007
+NH,Odell township,33007
+NH,Pinkhams grant,33007
+NH,Pittsburg town,33007
+NH,Randolph town,33007
+NH,Sargents purchase,33007
+NH,Second College grant,33007
+NH,Shelburne town,33007
+NH,Stark town,33007
+NH,Stewartstown town,33007
+NH,Stratford town,33007
+NH,Success township,33007
+NH,Thompson and Meserves purchase,33007
+NH,Wentworth location,33007
+NH,Whitefield town,33007
+NH,Alexandria town,33009
+NH,Ashland town,33009
+NH,Bath town,33009
+NH,Benton town,33009
+NH,Bethlehem town,33009
+NH,Bridgewater town,33009
+NH,Bristol town,33009
+NH,Campton town,33009
+NH,Canaan town,33009
+NH,Dorchester town,33009
+NH,Easton town,33009
+NH,Ellsworth town,33009
+NH,Enfield town,33009
+NH,Franconia town,33009
+NH,Grafton town,33009
+NH,Groton town,33009
+NH,Hanover town,33009
+NH,Haverhill town,33009
+NH,Hebron town,33009
+NH,Holderness town,33009
+NH,Landaff town,33009
+NH,Lebanon city,33009
+NH,Lincoln town,33009
+NH,Lisbon town,33009
+NH,Littleton town,33009
+NH,Livermore town,33009
+NH,Lyman town,33009
+NH,Lyme town,33009
+NH,Monroe town,33009
+NH,Orange town,33009
+NH,Orford town,33009
+NH,Piermont town,33009
+NH,Plymouth town,33009
+NH,Rumney town,33009
+NH,Sugar Hill town,33009
+NH,Thornton town,33009
+NH,Warren town,33009
+NH,Waterville Valley town,33009
+NH,Wentworth town,33009
+NH,Woodstock town,33009
+NH,Amherst town,33011
+NH,Antrim town,33011
+NH,Bedford town,33011
+NH,Bennington town,33011
+NH,Brookline town,33011
+NH,Deering town,33011
+NH,Francestown town,33011
+NH,Goffstown town,33011
+NH,Greenfield town,33011
+NH,Greenville town,33011
+NH,Hancock town,33011
+NH,Hillsborough town,33011
+NH,Hollis town,33011
+NH,Hudson town,33011
+NH,Litchfield town,33011
+NH,Lyndeborough town,33011
+NH,Manchester city,33011
+NH,Mason town,33011
+NH,Merrimack town,33011
+NH,Milford town,33011
+NH,Mont Vernon town,33011
+NH,Nashua city,33011
+NH,New Boston town,33011
+NH,New Ipswich town,33011
+NH,Pelham town,33011
+NH,Peterborough town,33011
+NH,Sharon town,33011
+NH,Temple town,33011
+NH,Weare town,33011
+NH,Wilton town,33011
+NH,Windsor town,33011
+NH,Allenstown town,33013
+NH,Andover town,33013
+NH,Boscawen town,33013
+NH,Bow town,33013
+NH,Bradford town,33013
+NH,Canterbury town,33013
+NH,Chichester town,33013
+NH,Concord city,33013
+NH,Danbury town,33013
+NH,Dunbarton town,33013
+NH,Epsom town,33013
+NH,Franklin city,33013
+NH,Henniker town,33013
+NH,Hill town,33013
+NH,Hooksett town,33013
+NH,Hopkinton town,33013
+NH,Loudon town,33013
+NH,Newbury town,33013
+NH,New London town,33013
+NH,Northfield town,33013
+NH,Pembroke town,33013
+NH,Pittsfield town,33013
+NH,Salisbury town,33013
+NH,Sutton town,33013
+NH,Warner town,33013
+NH,Webster town,33013
+NH,Wilmot town,33013
+NH,Atkinson town,33015
+NH,Auburn town,33015
+NH,Brentwood town,33015
+NH,Candia town,33015
+NH,Chester town,33015
+NH,Danville town,33015
+NH,Deerfield town,33015
+NH,Derry town,33015
+NH,East Kingston town,33015
+NH,Epping town,33015
+NH,Exeter town,33015
+NH,Fremont town,33015
+NH,Greenland town,33015
+NH,Hampstead town,33015
+NH,Hampton town,33015
+NH,Hampton Falls town,33015
+NH,Kensington town,33015
+NH,Kingston town,33015
+NH,Londonderry town,33015
+NH,New Castle town,33015
+NH,Newfields town,33015
+NH,Newington town,33015
+NH,Newmarket town,33015
+NH,Newton town,33015
+NH,North Hampton town,33015
+NH,Northwood town,33015
+NH,Nottingham town,33015
+NH,Plaistow town,33015
+NH,Portsmouth city,33015
+NH,Raymond town,33015
+NH,Rye town,33015
+NH,Salem town,33015
+NH,Sandown town,33015
+NH,Seabrook town,33015
+NH,South Hampton town,33015
+NH,Stratham town,33015
+NH,Windham town,33015
+NH,Barrington town,33017
+NH,Dover city,33017
+NH,Durham town,33017
+NH,Farmington town,33017
+NH,Lee town,33017
+NH,Madbury town,33017
+NH,Middleton town,33017
+NH,Milton town,33017
+NH,New Durham town,33017
+NH,Rochester city,33017
+NH,Rollinsford town,33017
+NH,Somersworth city,33017
+NH,Strafford town,33017
+NH,Acworth town,33019
+NH,Charlestown town,33019
+NH,Claremont city,33019
+NH,Cornish town,33019
+NH,Croydon town,33019
+NH,Goshen town,33019
+NH,Grantham town,33019
+NH,Langdon town,33019
+NH,Lempster town,33019
+NH,Newport town,33019
+NH,Plainfield town,33019
+NH,Springfield town,33019
+NH,Sunapee town,33019
+NH,Unity town,33019
+NH,Washington town,33019
+VT,Addison town,50001
+VT,Bridport town,50001
+VT,Bristol town,50001
+VT,Cornwall town,50001
+VT,Ferrisburgh town,50001
+VT,Goshen town,50001
+VT,Granville town,50001
+VT,Hancock town,50001
+VT,Leicester town,50001
+VT,Lincoln town,50001
+VT,Middlebury town,50001
+VT,Monkton town,50001
+VT,New Haven town,50001
+VT,Orwell town,50001
+VT,Panton town,50001
+VT,Ripton town,50001
+VT,Salisbury town,50001
+VT,Shoreham town,50001
+VT,Starksboro town,50001
+VT,Vergennes city,50001
+VT,Waltham town,50001
+VT,Weybridge town,50001
+VT,Whiting town,50001
+VT,Arlington town,50003
+VT,Bennington town,50003
+VT,Dorset town,50003
+VT,Glastenbury town,50003
+VT,Landgrove town,50003
+VT,Manchester town,50003
+VT,Peru town,50003
+VT,Pownal town,50003
+VT,Readsboro town,50003
+VT,Rupert town,50003
+VT,Sandgate town,50003
+VT,Searsburg town,50003
+VT,Shaftsbury town,50003
+VT,Stamford town,50003
+VT,Sunderland town,50003
+VT,Winhall town,50003
+VT,Woodford town,50003
+VT,Barnet town,50005
+VT,Burke town,50005
+VT,Danville town,50005
+VT,Groton town,50005
+VT,Hardwick town,50005
+VT,Kirby town,50005
+VT,Lyndon town,50005
+VT,Newark town,50005
+VT,Peacham town,50005
+VT,Ryegate town,50005
+VT,St. Johnsbury town,50005
+VT,Sheffield town,50005
+VT,Stannard town,50005
+VT,Sutton town,50005
+VT,Walden town,50005
+VT,Waterford town,50005
+VT,Wheelock town,50005
+VT,Bolton town,50007
+VT,Buels gore,50007
+VT,Burlington city,50007
+VT,Charlotte town,50007
+VT,Colchester town,50007
+VT,Essex town,50007
+VT,Hinesburg town,50007
+VT,Huntington town,50007
+VT,Jericho town,50007
+VT,Milton town,50007
+VT,Richmond town,50007
+VT,St. George town,50007
+VT,Shelburne town,50007
+VT,South Burlington city,50007
+VT,Underhill town,50007
+VT,Westford town,50007
+VT,Williston town,50007
+VT,Winooski city,50007
+VT,Averill town,50009
+VT,Avery's gore,50009
+VT,Bloomfield town,50009
+VT,Brighton town,50009
+VT,Brunswick town,50009
+VT,Canaan town,50009
+VT,Concord town,50009
+VT,East Haven town,50009
+VT,Ferdinand town,50009
+VT,Granby town,50009
+VT,Guildhall town,50009
+VT,Lemington town,50009
+VT,Lewis town,50009
+VT,Lunenburg town,50009
+VT,Maidstone town,50009
+VT,Norton town,50009
+VT,Victory town,50009
+VT,Warner's grant,50009
+VT,Warren's gore,50009
+VT,Bakersfield town,50011
+VT,Berkshire town,50011
+VT,Enosburgh town,50011
+VT,Fairfax town,50011
+VT,Fairfield town,50011
+VT,Fletcher town,50011
+VT,Franklin town,50011
+VT,Georgia town,50011
+VT,Highgate town,50011
+VT,Montgomery town,50011
+VT,Richford town,50011
+VT,St. Albans city,50011
+VT,St. Albans town,50011
+VT,Sheldon town,50011
+VT,Swanton town,50011
+VT,Alburgh town,50013
+VT,Grand Isle town,50013
+VT,Isle La Motte town,50013
+VT,North Hero town,50013
+VT,South Hero town,50013
+VT,Belvidere town,50015
+VT,Cambridge town,50015
+VT,Eden town,50015
+VT,Elmore town,50015
+VT,Hyde Park town,50015
+VT,Johnson town,50015
+VT,Morristown town,50015
+VT,Stowe town,50015
+VT,Waterville town,50015
+VT,Wolcott town,50015
+VT,Bradford town,50017
+VT,Braintree town,50017
+VT,Brookfield town,50017
+VT,Chelsea town,50017
+VT,Corinth town,50017
+VT,Fairlee town,50017
+VT,Newbury town,50017
+VT,Orange town,50017
+VT,Randolph town,50017
+VT,Strafford town,50017
+VT,Thetford town,50017
+VT,Topsham town,50017
+VT,Tunbridge town,50017
+VT,Vershire town,50017
+VT,Washington town,50017
+VT,West Fairlee town,50017
+VT,Williamstown town,50017
+VT,Albany town,50019
+VT,Barton town,50019
+VT,Brownington town,50019
+VT,Charleston town,50019
+VT,Coventry town,50019
+VT,Craftsbury town,50019
+VT,Derby town,50019
+VT,Glover town,50019
+VT,Greensboro town,50019
+VT,Holland town,50019
+VT,Irasburg town,50019
+VT,Jay town,50019
+VT,Lowell town,50019
+VT,Morgan town,50019
+VT,Newport city,50019
+VT,Newport town,50019
+VT,Troy town,50019
+VT,Westfield town,50019
+VT,Westmore town,50019
+VT,Benson town,50021
+VT,Brandon town,50021
+VT,Castleton town,50021
+VT,Chittenden town,50021
+VT,Clarendon town,50021
+VT,Danby town,50021
+VT,Fair Haven town,50021
+VT,Hubbardton town,50021
+VT,Ira town,50021
+VT,Killington town,50021
+VT,Mendon town,50021
+VT,Middletown Springs town,50021
+VT,Mount Holly town,50021
+VT,Mount Tabor town,50021
+VT,Pawlet town,50021
+VT,Pittsfield town,50021
+VT,Pittsford town,50021
+VT,Poultney town,50021
+VT,Proctor town,50021
+VT,Rutland city,50021
+VT,Rutland town,50021
+VT,Shrewsbury town,50021
+VT,Sudbury town,50021
+VT,Tinmouth town,50021
+VT,Wallingford town,50021
+VT,Wells town,50021
+VT,West Haven town,50021
+VT,West Rutland town,50021
+VT,Barre city,50023
+VT,Barre town,50023
+VT,Berlin town,50023
+VT,Cabot town,50023
+VT,Calais town,50023
+VT,Duxbury town,50023
+VT,East Montpelier town,50023
+VT,Fayston town,50023
+VT,Marshfield town,50023
+VT,Middlesex town,50023
+VT,Montpelier city,50023
+VT,Moretown town,50023
+VT,Northfield town,50023
+VT,Plainfield town,50023
+VT,Roxbury town,50023
+VT,Waitsfield town,50023
+VT,Warren town,50023
+VT,Waterbury town,50023
+VT,Woodbury town,50023
+VT,Worcester town,50023
+VT,Athens town,50025
+VT,Brattleboro town,50025
+VT,Brookline town,50025
+VT,Dover town,50025
+VT,Dummerston town,50025
+VT,Grafton town,50025
+VT,Guilford town,50025
+VT,Halifax town,50025
+VT,Jamaica town,50025
+VT,Londonderry town,50025
+VT,Marlboro town,50025
+VT,Newfane town,50025
+VT,Putney town,50025
+VT,Rockingham town,50025
+VT,Somerset town,50025
+VT,Stratton town,50025
+VT,Townshend town,50025
+VT,Vernon town,50025
+VT,Wardsboro town,50025
+VT,Westminster town,50025
+VT,Whitingham town,50025
+VT,Wilmington town,50025
+VT,Windham town,50025
+VT,Andover town,50027
+VT,Baltimore town,50027
+VT,Barnard town,50027
+VT,Bethel town,50027
+VT,Bridgewater town,50027
+VT,Cavendish town,50027
+VT,Chester town,50027
+VT,Hartford town,50027
+VT,Hartland town,50027
+VT,Ludlow town,50027
+VT,Norwich town,50027
+VT,Plymouth town,50027
+VT,Pomfret town,50027
+VT,Reading town,50027
+VT,Rochester town,50027
+VT,Royalton town,50027
+VT,Sharon town,50027
+VT,Springfield town,50027
+VT,Stockbridge town,50027
+VT,Weathersfield town,50027
+VT,Weston town,50027
+VT,West Windsor town,50027
+VT,Windsor town,50027
+VT,Woodstock town,50027
+MA,Barnstable Town city,25001
+MA,Bourne town,25001
+MA,Brewster town,25001
+MA,Chatham town,25001
+MA,Dennis town,25001
+MA,Eastham town,25001
+MA,Falmouth town,25001
+MA,Harwich town,25001
+MA,Mashpee town,25001
+MA,Orleans town,25001
+MA,Provincetown town,25001
+MA,Sandwich town,25001
+MA,Truro town,25001
+MA,Wellfleet town,25001
+MA,Yarmouth town,25001
+MA,Adams town,25003
+MA,Alford town,25003
+MA,Becket town,25003
+MA,Cheshire town,25003
+MA,Clarksburg town,25003
+MA,Dalton town,25003
+MA,Egremont town,25003
+MA,Florida town,25003
+MA,Great Barrington town,25003
+MA,Hancock town,25003
+MA,Hinsdale town,25003
+MA,Lanesborough town,25003
+MA,Lee town,25003
+MA,Lenox town,25003
+MA,Monterey town,25003
+MA,Mount Washington town,25003
+MA,New Ashford town,25003
+MA,New Marlborough town,25003
+MA,North Adams city,25003
+MA,Otis town,25003
+MA,Peru town,25003
+MA,Pittsfield city,25003
+MA,Richmond town,25003
+MA,Sandisfield town,25003
+MA,Savoy town,25003
+MA,Sheffield town,25003
+MA,Stockbridge town,25003
+MA,Tyringham town,25003
+MA,Washington town,25003
+MA,West Stockbridge town,25003
+MA,Williamstown town,25003
+MA,Windsor town,25003
+MA,Acushnet town,25005
+MA,Attleboro city,25005
+MA,Berkley town,25005
+MA,Dartmouth town,25005
+MA,Dighton town,25005
+MA,Easton town,25005
+MA,Fairhaven town,25005
+MA,Fall River city,25005
+MA,Freetown town,25005
+MA,Mansfield town,25005
+MA,New Bedford city,25005
+MA,North Attleborough Town city,25005
+MA,Norton town,25005
+MA,Raynham town,25005
+MA,Rehoboth town,25005
+MA,Seekonk town,25005
+MA,Somerset town,25005
+MA,Swansea town,25005
+MA,Taunton city,25005
+MA,Westport town,25005
+MA,Aquinnah town,25007
+MA,Chilmark town,25007
+MA,Edgartown town,25007
+MA,Gosnold town,25007
+MA,Oak Bluffs town,25007
+MA,Tisbury town,25007
+MA,West Tisbury town,25007
+MA,Amesbury Town city,25009
+MA,Andover town,25009
+MA,Beverly city,25009
+MA,Boxford town,25009
+MA,Danvers town,25009
+MA,Essex town,25009
+MA,Georgetown town,25009
+MA,Gloucester city,25009
+MA,Groveland town,25009
+MA,Hamilton town,25009
+MA,Haverhill city,25009
+MA,Ipswich town,25009
+MA,Lawrence city,25009
+MA,Lynn city,25009
+MA,Lynnfield town,25009
+MA,Manchester-by-the-Sea town,25009
+MA,Marblehead town,25009
+MA,Merrimac town,25009
+MA,Methuen Town city,25009
+MA,Middleton town,25009
+MA,Nahant town,25009
+MA,Newbury town,25009
+MA,Newburyport city,25009
+MA,North Andover town,25009
+MA,Peabody city,25009
+MA,Rockport town,25009
+MA,Rowley town,25009
+MA,Salem city,25009
+MA,Salisbury town,25009
+MA,Saugus town,25009
+MA,Swampscott town,25009
+MA,Topsfield town,25009
+MA,Wenham town,25009
+MA,West Newbury town,25009
+MA,Ashfield town,25011
+MA,Bernardston town,25011
+MA,Buckland town,25011
+MA,Charlemont town,25011
+MA,Colrain town,25011
+MA,Conway town,25011
+MA,Deerfield town,25011
+MA,Erving town,25011
+MA,Gill town,25011
+MA,Greenfield city,25011
+MA,Hawley town,25011
+MA,Heath town,25011
+MA,Leverett town,25011
+MA,Leyden town,25011
+MA,Monroe town,25011
+MA,Montague town,25011
+MA,New Salem town,25011
+MA,Northfield town,25011
+MA,Orange town,25011
+MA,Rowe town,25011
+MA,Shelburne town,25011
+MA,Shutesbury town,25011
+MA,Sunderland town,25011
+MA,Warwick town,25011
+MA,Wendell town,25011
+MA,Whately town,25011
+MA,Agawam Town city,25013
+MA,Blandford town,25013
+MA,Brimfield town,25013
+MA,Chester town,25013
+MA,Chicopee city,25013
+MA,East Longmeadow town,25013
+MA,Granville town,25013
+MA,Hampden town,25013
+MA,Holland town,25013
+MA,Holyoke city,25013
+MA,Longmeadow town,25013
+MA,Ludlow town,25013
+MA,Monson town,25013
+MA,Montgomery town,25013
+MA,Palmer Town city,25013
+MA,Russell town,25013
+MA,Southwick town,25013
+MA,Springfield city,25013
+MA,Tolland town,25013
+MA,Wales town,25013
+MA,Westfield city,25013
+MA,West Springfield Town city,25013
+MA,Wilbraham town,25013
+MA,Amherst Town city,25015
+MA,Belchertown town,25015
+MA,Chesterfield town,25015
+MA,Cummington town,25015
+MA,Easthampton Town city,25015
+MA,Goshen town,25015
+MA,Granby town,25015
+MA,Hadley town,25015
+MA,Hatfield town,25015
+MA,Huntington town,25015
+MA,Middlefield town,25015
+MA,Northampton city,25015
+MA,Pelham town,25015
+MA,Plainfield town,25015
+MA,Southampton town,25015
+MA,South Hadley town,25015
+MA,Ware town,25015
+MA,Westhampton town,25015
+MA,Williamsburg town,25015
+MA,Worthington town,25015
+MA,Acton town,25017
+MA,Arlington town,25017
+MA,Ashby town,25017
+MA,Ashland town,25017
+MA,Ayer town,25017
+MA,Bedford town,25017
+MA,Belmont town,25017
+MA,Billerica town,25017
+MA,Boxborough town,25017
+MA,Burlington town,25017
+MA,Cambridge city,25017
+MA,Carlisle town,25017
+MA,Chelmsford town,25017
+MA,Concord town,25017
+MA,Dracut town,25017
+MA,Dunstable town,25017
+MA,Everett city,25017
+MA,Framingham city,25017
+MA,Groton town,25017
+MA,Holliston town,25017
+MA,Hopkinton town,25017
+MA,Hudson town,25017
+MA,Lexington town,25017
+MA,Lincoln town,25017
+MA,Littleton town,25017
+MA,Lowell city,25017
+MA,Malden city,25017
+MA,Marlborough city,25017
+MA,Maynard town,25017
+MA,Medford city,25017
+MA,Melrose city,25017
+MA,Natick town,25017
+MA,Newton city,25017
+MA,North Reading town,25017
+MA,Pepperell town,25017
+MA,Reading town,25017
+MA,Sherborn town,25017
+MA,Shirley town,25017
+MA,Somerville city,25017
+MA,Stoneham town,25017
+MA,Stow town,25017
+MA,Sudbury town,25017
+MA,Tewksbury town,25017
+MA,Townsend town,25017
+MA,Tyngsborough town,25017
+MA,Wakefield town,25017
+MA,Waltham city,25017
+MA,Watertown Town city,25017
+MA,Wayland town,25017
+MA,Westford town,25017
+MA,Weston town,25017
+MA,Wilmington town,25017
+MA,Winchester town,25017
+MA,Woburn city,25017
+MA,Nantucket town,25019
+MA,Avon town,25021
+MA,Bellingham town,25021
+MA,Braintree Town city,25021
+MA,Brookline town,25021
+MA,Canton town,25021
+MA,Cohasset town,25021
+MA,Dedham town,25021
+MA,Dover town,25021
+MA,Foxborough town,25021
+MA,Franklin Town city,25021
+MA,Holbrook town,25021
+MA,Medfield town,25021
+MA,Medway town,25021
+MA,Millis town,25021
+MA,Milton town,25021
+MA,Needham town,25021
+MA,Norfolk town,25021
+MA,Norwood town,25021
+MA,Plainville town,25021
+MA,Quincy city,25021
+MA,Randolph Town city,25021
+MA,Sharon town,25021
+MA,Stoughton town,25021
+MA,Walpole town,25021
+MA,Wellesley town,25021
+MA,Westwood town,25021
+MA,Weymouth Town city,25021
+MA,Wrentham town,25021
+MA,Abington town,25023
+MA,Bridgewater Town city,25023
+MA,Brockton city,25023
+MA,Carver town,25023
+MA,Duxbury town,25023
+MA,East Bridgewater town,25023
+MA,Halifax town,25023
+MA,Hanover town,25023
+MA,Hanson town,25023
+MA,Hingham town,25023
+MA,Hull town,25023
+MA,Kingston town,25023
+MA,Lakeville town,25023
+MA,Marion town,25023
+MA,Marshfield town,25023
+MA,Mattapoisett town,25023
+MA,Middleborough town,25023
+MA,Norwell town,25023
+MA,Pembroke town,25023
+MA,Plymouth town,25023
+MA,Plympton town,25023
+MA,Rochester town,25023
+MA,Rockland town,25023
+MA,Scituate town,25023
+MA,Wareham town,25023
+MA,West Bridgewater town,25023
+MA,Whitman town,25023
+MA,Boston city,25025
+MA,Chelsea city,25025
+MA,Revere city,25025
+MA,Winthrop Town city,25025
+MA,Ashburnham town,25027
+MA,Athol town,25027
+MA,Auburn town,25027
+MA,Barre town,25027
+MA,Berlin town,25027
+MA,Blackstone town,25027
+MA,Bolton town,25027
+MA,Boylston town,25027
+MA,Brookfield town,25027
+MA,Charlton town,25027
+MA,Clinton town,25027
+MA,Douglas town,25027
+MA,Dudley town,25027
+MA,East Brookfield town,25027
+MA,Fitchburg city,25027
+MA,Gardner city,25027
+MA,Grafton town,25027
+MA,Hardwick town,25027
+MA,Harvard town,25027
+MA,Holden town,25027
+MA,Hopedale town,25027
+MA,Hubbardston town,25027
+MA,Lancaster town,25027
+MA,Leicester town,25027
+MA,Leominster city,25027
+MA,Lunenburg town,25027
+MA,Mendon town,25027
+MA,Milford town,25027
+MA,Millbury town,25027
+MA,Millville town,25027
+MA,New Braintree town,25027
+MA,Northborough town,25027
+MA,Northbridge town,25027
+MA,North Brookfield town,25027
+MA,Oakham town,25027
+MA,Oxford town,25027
+MA,Paxton town,25027
+MA,Petersham town,25027
+MA,Phillipston town,25027
+MA,Princeton town,25027
+MA,Royalston town,25027
+MA,Rutland town,25027
+MA,Shrewsbury town,25027
+MA,Southborough town,25027
+MA,Southbridge Town city,25027
+MA,Spencer town,25027
+MA,Sterling town,25027
+MA,Sturbridge town,25027
+MA,Sutton town,25027
+MA,Templeton town,25027
+MA,Upton town,25027
+MA,Uxbridge town,25027
+MA,Warren town,25027
+MA,Webster town,25027
+MA,Westborough town,25027
+MA,West Boylston town,25027
+MA,West Brookfield town,25027
+MA,Westminster town,25027
+MA,Winchendon town,25027
+MA,Worcester city,25027
+RI,Barrington town,44001
+RI,Bristol town,44001
+RI,Warren town,44001
+RI,Coventry town,44003
+RI,East Greenwich town,44003
+RI,Warwick city,44003
+RI,West Greenwich town,44003
+RI,West Warwick town,44003
+RI,Jamestown town,44005
+RI,Little Compton town,44005
+RI,Middletown town,44005
+RI,Newport city,44005
+RI,Portsmouth town,44005
+RI,Tiverton town,44005
+RI,Burrillville town,44007
+RI,Central Falls city,44007
+RI,Cranston city,44007
+RI,Cumberland town,44007
+RI,East Providence city,44007
+RI,Foster town,44007
+RI,Glocester town,44007
+RI,Johnston town,44007
+RI,Lincoln town,44007
+RI,North Providence town,44007
+RI,North Smithfield town,44007
+RI,Pawtucket city,44007
+RI,Providence city,44007
+RI,Scituate town,44007
+RI,Smithfield town,44007
+RI,Woonsocket city,44007
+RI,Charlestown town,44009
+RI,Exeter town,44009
+RI,Hopkinton town,44009
+RI,Narragansett town,44009
+RI,New Shoreham town,44009
+RI,North Kingstown town,44009
+RI,Richmond town,44009
+RI,South Kingstown town,44009
+RI,Westerly town,44009
+CT,Bethel town,09001
+CT,Bridgeport town,09001
+CT,Brookfield town,09001
+CT,Danbury town,09001
+CT,Darien town,09001
+CT,Easton town,09001
+CT,Fairfield town,09001
+CT,Greenwich town,09001
+CT,Monroe town,09001
+CT,New Canaan town,09001
+CT,New Fairfield town,09001
+CT,Newtown town,09001
+CT,Norwalk town,09001
+CT,Redding town,09001
+CT,Ridgefield town,09001
+CT,Shelton town,09001
+CT,Sherman town,09001
+CT,Stamford town,09001
+CT,Stratford town,09001
+CT,Trumbull town,09001
+CT,Weston town,09001
+CT,Westport town,09001
+CT,Wilton town,09001
+CT,Avon town,09003
+CT,Berlin town,09003
+CT,Bloomfield town,09003
+CT,Bristol town,09003
+CT,Burlington town,09003
+CT,Canton town,09003
+CT,East Granby town,09003
+CT,East Hartford town,09003
+CT,East Windsor town,09003
+CT,Enfield town,09003
+CT,Farmington town,09003
+CT,Glastonbury town,09003
+CT,Granby town,09003
+CT,Hartford town,09003
+CT,Hartland town,09003
+CT,Manchester town,09003
+CT,Marlborough town,09003
+CT,New Britain town,09003
+CT,Newington town,09003
+CT,Plainville town,09003
+CT,Rocky Hill town,09003
+CT,Simsbury town,09003
+CT,Southington town,09003
+CT,South Windsor town,09003
+CT,Suffield town,09003
+CT,West Hartford town,09003
+CT,Wethersfield town,09003
+CT,Windsor town,09003
+CT,Windsor Locks town,09003
+CT,Barkhamsted town,09005
+CT,Bethlehem town,09005
+CT,Bridgewater town,09005
+CT,Canaan town,09005
+CT,Colebrook town,09005
+CT,Cornwall town,09005
+CT,Goshen town,09005
+CT,Harwinton town,09005
+CT,Kent town,09005
+CT,Litchfield town,09005
+CT,Morris town,09005
+CT,New Hartford town,09005
+CT,New Milford town,09005
+CT,Norfolk town,09005
+CT,North Canaan town,09005
+CT,Plymouth town,09005
+CT,Roxbury town,09005
+CT,Salisbury town,09005
+CT,Sharon town,09005
+CT,Thomaston town,09005
+CT,Torrington town,09005
+CT,Warren town,09005
+CT,Washington town,09005
+CT,Watertown town,09005
+CT,Winchester town,09005
+CT,Woodbury town,09005
+CT,Chester town,09007
+CT,Clinton town,09007
+CT,Cromwell town,09007
+CT,Deep River town,09007
+CT,Durham town,09007
+CT,East Haddam town,09007
+CT,East Hampton town,09007
+CT,Essex town,09007
+CT,Haddam town,09007
+CT,Killingworth town,09007
+CT,Middlefield town,09007
+CT,Middletown town,09007
+CT,Old Saybrook town,09007
+CT,Portland town,09007
+CT,Westbrook town,09007
+CT,Ansonia town,09009
+CT,Beacon Falls town,09009
+CT,Bethany town,09009
+CT,Branford town,09009
+CT,Cheshire town,09009
+CT,Derby town,09009
+CT,East Haven town,09009
+CT,Guilford town,09009
+CT,Hamden town,09009
+CT,Madison town,09009
+CT,Meriden town,09009
+CT,Middlebury town,09009
+CT,Milford town,09009
+CT,Naugatuck town,09009
+CT,New Haven town,09009
+CT,North Branford town,09009
+CT,North Haven town,09009
+CT,Orange town,09009
+CT,Oxford town,09009
+CT,Prospect town,09009
+CT,Seymour town,09009
+CT,Southbury town,09009
+CT,Wallingford town,09009
+CT,Waterbury town,09009
+CT,West Haven town,09009
+CT,Wolcott town,09009
+CT,Woodbridge town,09009
+CT,Bozrah town,09011
+CT,Colchester town,09011
+CT,East Lyme town,09011
+CT,Franklin town,09011
+CT,Griswold town,09011
+CT,Groton town,09011
+CT,Lebanon town,09011
+CT,Ledyard town,09011
+CT,Lisbon town,09011
+CT,Lyme town,09011
+CT,Montville town,09011
+CT,New London town,09011
+CT,North Stonington town,09011
+CT,Norwich town,09011
+CT,Old Lyme town,09011
+CT,Preston town,09011
+CT,Salem town,09011
+CT,Sprague town,09011
+CT,Stonington town,09011
+CT,Voluntown town,09011
+CT,Waterford town,09011
+CT,Andover town,09013
+CT,Bolton town,09013
+CT,Columbia town,09013
+CT,Coventry town,09013
+CT,Ellington town,09013
+CT,Hebron town,09013
+CT,Mansfield town,09013
+CT,Somers town,09013
+CT,Stafford town,09013
+CT,Tolland town,09013
+CT,Union town,09013
+CT,Vernon town,09013
+CT,Willington town,09013
+CT,Ashford town,09015
+CT,Brooklyn town,09015
+CT,Canterbury town,09015
+CT,Chaplin town,09015
+CT,Eastford town,09015
+CT,Hampton town,09015
+CT,Killingly town,09015
+CT,Plainfield town,09015
+CT,Pomfret town,09015
+CT,Putnam town,09015
+CT,Scotland town,09015
+CT,Sterling town,09015
+CT,Thompson town,09015
+CT,Windham town,09015
+CT,Woodstock town,09015
