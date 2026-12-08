@@ -253,6 +253,61 @@ def county_totals(detail_rows, ts):
     return rows
 
 
+COUNTY_SHAPES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nj_counties.geojson")
+
+# (upper bound of % customers out, fill color, legend label)
+MAP_SCALE = [
+    (0.0, "#e8f0e8", "No outages"),
+    (0.1, "#fde9a9", "Under 0.1%"),
+    (1.0, "#fdb863", "0.1% to 1%"),
+    (5.0, "#f46d43", "1% to 5%"),
+    (15.0, "#d73027", "5% to 15%"),
+    (float("inf"), "#7f0000", "15% or more"),
+]
+
+
+def _map_color(pct):
+    for limit, color, label in MAP_SCALE:
+        if pct <= limit:
+            return color, label
+    return MAP_SCALE[-1][1], MAP_SCALE[-1][2]
+
+
+def write_map(out_dir, totals, ts):
+    """Write data/latest_map.geojson. GitHub draws .geojson files as a map."""
+    if not os.path.exists(COUNTY_SHAPES):
+        print(f"[warn] {COUNTY_SHAPES} not found; skipping map", file=sys.stderr)
+        return
+    with open(COUNTY_SHAPES, encoding="utf-8") as f:
+        shapes = json.load(f)
+    by_county = {r["county"]: r for r in totals}
+    features = []
+    for feat in shapes["features"]:
+        county = feat["properties"]["county"]
+        r = by_county.get(county)
+        if r and r["customers_served"]:
+            pct = float(r["pct_out"] or 0)
+            color, label = _map_color(pct)
+            props = {
+                "County": county.title(),
+                "Customers out": f"{r['customers_out']:,}",
+                "Customers served": f"{r['customers_served']:,}",
+                "Percent out": f"{pct:.2f}%",
+                "Level": label,
+                "Utilities": r["utilities_reporting"].replace("|", ", "),
+            }
+        else:
+            color = "#bdbdbd"
+            props = {"County": county.title(), "Level": "No data this run"}
+        props["Updated (UTC)"] = ts
+        props.update({"fill": color, "fill-opacity": 0.75, "stroke": "#555555",
+                      "stroke-width": 1, "stroke-opacity": 0.8})
+        features.append({"type": "Feature", "properties": props, "geometry": feat["geometry"]})
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "latest_map.geojson"), "w", encoding="utf-8") as f:
+        json.dump({"type": "FeatureCollection", "features": features}, f, separators=(",", ":"))
+
+
 def run(out_dir, save_raw=False, utilities=UTILITIES, now=None):
     now = now or datetime.now(timezone.utc)
     ts = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -280,8 +335,9 @@ def run(out_dir, save_raw=False, utilities=UTILITIES, now=None):
 
     if detail:
         append_csv(os.path.join(month_dir, "county_outages_by_utility.csv"), DETAIL_FIELDS, detail)
-        append_csv(os.path.join(month_dir, "county_outages_nj.csv"), TOTAL_FIELDS,
-                   county_totals(detail, ts))
+        totals = county_totals(detail, ts)
+        append_csv(os.path.join(month_dir, "county_outages_nj.csv"), TOTAL_FIELDS, totals)
+        write_map(out_dir, totals, ts)
     if errors:
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "errors.log"), "a", encoding="utf-8") as f:

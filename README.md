@@ -19,6 +19,8 @@ The script writes one folder per month under `data/`:
 - `county_outages_by_utility.csv` has the same data split by utility. `customers_out_masked=1` means the utility hid a small count (ACE shows "<5" on its map). The stored number is the value the feed reported.
 - `errors.log` records any failed polls.
 
+The script also writes `data/latest_map.geojson`, which is replaced on every run. Open it on GitHub to see a map of NJ counties colored by percent of customers out. Click a county to see its numbers. Gray means no data came in for that county on the last run. This needs `nj_counties.geojson` (county boundaries from the US Census, through Plotly's datasets) in the same folder as the script.
+
 If a utility fails on a run, that run's county totals will be missing its customers. Check `utilities_reporting` before comparing runs.
 
 With `--save-raw`, the script also keeps the gzipped raw feed responses under `data/raw/`. This roughly adds 1–2 GB a year, which is too big for a GitHub repo, so use it only on your own machine or a server.
