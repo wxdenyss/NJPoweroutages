@@ -2,11 +2,11 @@
 
 ![Latest regional outage map](data/maps/region.svg)
 
-**State maps:** [Maine](data/maps/ME.svg) · [New Hampshire](data/maps/NH.svg) · [Vermont](data/maps/VT.svg) · [Massachusetts](data/maps/MA.svg) · [Rhode Island](data/maps/RI.svg) · [Connecticut](data/maps/CT.svg) · [New York](data/maps/NY.svg) · [New Jersey](data/maps/NJ.svg) · [Pennsylvania](data/maps/PA.svg) · [Delaware](data/maps/DE.svg) · [Maryland & DC](data/maps/MD.svg)
+**State maps:** [Maine](data/maps/ME.svg) · [New Hampshire](data/maps/NH.svg) · [Vermont](data/maps/VT.svg) · [Massachusetts](data/maps/MA.svg) · [Rhode Island](data/maps/RI.svg) · [Connecticut](data/maps/CT.svg) · [New York](data/maps/NY.svg) · [New Jersey](data/maps/NJ.svg) · [Pennsylvania](data/maps/PA.svg) · [Delaware](data/maps/DE.svg) · [Maryland & DC](data/maps/MD.svg) · [Virginia](data/maps/VA.svg)
 
 Every 15 minutes this collects customer outage counts from the public outage maps of the region's major electric utilities, converts them to county level, and saves them here. Open a map and hover over a county to see its numbers.
 
-## Utilities covered (20 feeds)
+## Utilities covered (21 feeds)
 
 | State | Utilities |
 |---|---|
@@ -15,6 +15,7 @@ Every 15 minutes this collects customer outage counts from the public outage map
 | PA | PECO, PPL, FirstEnergy PA (Met-Ed, Penelec, Penn Power, West Penn) |
 | MD / DC | BGE, Pepco, Delmarva, Potomac Edison |
 | DE | Delmarva |
+| VA | Dominion Energy |
 | MA | National Grid, Eversource |
 | CT | Eversource |
 | NH | Eversource |
@@ -25,6 +26,7 @@ Every 15 minutes this collects customer outage counts from the public outage map
 **Not covered:**
 - NYSEG, RG&E, Central Maine Power and United Illuminating. Their parent company's outage data requires an access key.
 - Duquesne Light (Pittsburgh), Unitil and Liberty. Their maps use systems I couldn't confirm a usable feed for.
+- Appalachian Power (southwest Virginia), not added yet.
 - Co-ops and municipal utilities.
 
 Counties served mainly by these utilities show as gray ("no data") or will undercount. That includes much of upstate NY around Rochester and Binghamton, southern Maine, New Haven, and Pittsburgh.
@@ -53,6 +55,7 @@ Columns:
 - Town or county names that can't be matched are listed in `data/reference/unmatched_names.csv`. If that file fills up, those names need adding to the lookup.
 - Some feeds (PPL, for example) only list counties that currently have outages. `data/reference/coverage.json` remembers which counties each utility serves, so those counties correctly show 0 instead of "no data".
 - Connecticut uses its 8 historical counties, not the 2022 planning regions.
+- Virginia's independent cities are separate from counties, e.g. "Richmond city" vs Richmond County.
 
 ## When a utility breaks
 

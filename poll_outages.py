@@ -11,7 +11,7 @@ utilities, converts everything to county level, and saves:
   data/latest.csv                          every county, latest run only
   data/maps/region.svg, data/maps/XX.svg   color-coded maps (shown in README)
 
-States: ME NH VT MA RI CT NY NJ PA DE MD DC.
+States: ME NH VT MA RI CT NY NJ PA DE MD DC VA.
 Standard library only (Python 3.9+). Exits with status 1 if any utility
 failed, after saving everything that worked.
 """
@@ -37,9 +37,10 @@ USER_AGENT = os.environ.get(
 )
 KUBRA = "https://kubra.io"
 
-STATES = ["ME", "NH", "VT", "MA", "RI", "CT", "NY", "NJ", "PA", "DE", "MD", "DC"]
+STATES = ["ME", "NH", "VT", "MA", "RI", "CT", "NY", "NJ", "PA", "DE", "MD", "DC", "VA"]
 STATE_FIPS = {"ME": "23", "NH": "33", "VT": "50", "MA": "25", "RI": "44", "CT": "09",
-              "NY": "36", "NJ": "34", "PA": "42", "DE": "10", "MD": "24", "DC": "11"}
+              "NY": "36", "NJ": "34", "PA": "42", "DE": "10", "MD": "24", "DC": "11",
+              "VA": "51"}
 STATE_NAMES = {
     "MAINE": "ME", "NEW HAMPSHIRE": "NH", "VERMONT": "VT", "MASSACHUSETTS": "MA",
     "RHODE ISLAND": "RI", "CONNECTICUT": "CT", "NEW YORK": "NY", "NEW JERSEY": "NJ",
@@ -48,7 +49,8 @@ STATE_NAMES = {
 }
 STATE_TITLES = {"ME": "Maine", "NH": "New Hampshire", "VT": "Vermont", "MA": "Massachusetts",
                 "RI": "Rhode Island", "CT": "Connecticut", "NY": "New York", "NJ": "New Jersey",
-                "PA": "Pennsylvania", "DE": "Delaware", "MD": "Maryland", "DC": "District of Columbia"}
+                "PA": "Pennsylvania", "DE": "Delaware", "MD": "Maryland", "DC": "District of Columbia",
+                "VA": "Virginia"}
 
 # Names utilities use that differ from Census county names.
 COUNTY_ALIASES = {
@@ -114,6 +116,9 @@ UTILITIES = [
      "url": "https://outagemap.rienergy.com/OMAP/api/Omap/Outage/Tabular"},
     {"id": "GMP", "name": "Green Mountain Power", "type": "gmp", "state": "VT",
      "url": "https://api.greenmountainpower.com/api/v2/outages/incidents/towns"},
+    # Virginia
+    {"id": "DOMINION", "name": "Dominion Energy Virginia", "type": "kubra", "state": "VA",
+     "stormcenter": "9c691bb6-767e-4532-b00e-286ac9adc223", "view": "38b5394c-8bca-4dfd-ac59-b321615446bd"},
     {"id": "VERSANT", "name": "Versant Power", "type": "kubra", "state": "ME",
      "stormcenter": "6abd095a-98f2-40a2-bb75-d51133d0c2c8", "view": "05bfafbb-0ad1-4ff1-8287-d32fd1ed7fce"},
 ]
@@ -213,7 +218,15 @@ class Geo:
     def county_fips(self, state, name):
         n = norm(name)
         n = COUNTY_ALIASES.get(state, {}).get(n, n)
-        return self.by_name.get((state, n))
+        hit = self.by_name.get((state, n))
+        if hit or state != "VA":
+            return hit
+        # Virginia's independent cities are stored as "<Name> city" (e.g. "Richmond city",
+        # separate from Richmond County). Accept "City of Richmond" and plain names like
+        # "Virginia Beach" that only exist as a city.
+        if n.startswith("CITY OF "):
+            return self.by_name.get((state, n[len("CITY OF "):] + " CITY"))
+        return self.by_name.get((state, n + " CITY"))
 
     def town_fips(self, state, town):
         n = norm(town)
