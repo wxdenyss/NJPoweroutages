@@ -45,6 +45,12 @@
   .util .bad { color: var(--bad); font-weight: 600; }
   .util .ok { color: var(--ok); }
   .legend { background: var(--card); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+  .legend { width: 210px; }
+  .legend .ramp { background-origin: border-box; height: 12px; border-radius: 3px; border: 1px solid #0002; margin: 4px 0 2px; }
+  .legend .ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-bottom: 4px; }
+  .legend .modes { display: flex; gap: 4px; margin: 6px 0 2px; }
+  .legend .modes button { flex: 1; padding: 3px 6px; font-size: 12px; border-radius: 6px; }
+  .legend .modes button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
   .legend i { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; margin-right: 6px; border: 1px solid #0002; border-radius: 3px; }
   .muted { color: var(--muted); font-size: 13px; }
   .err { background: #fdecea; color: #8a1c1c; border: 1px solid #f5c2c0; padding: 10px 14px; border-radius: 10px; grid-column: 1 / -1; display: none; }
@@ -118,16 +124,15 @@
 const CHECK_EVERY_MS = 2 * 60 * 1000;     // how often the page looks for new data
 const STALE_AFTER_MIN = 45;                // data older than this gets a yellow dot
 
-// Same colour scale as poll_outages.py (MAP_SCALE), so the site matches the SVG maps.
-const SCALE = [
-  [0.0,      "#e8f0e8", "No outages"],
-  [0.1,      "#fde9a9", "Under 0.1%"],
-  [1.0,      "#fdb863", "0.1% to 1%"],
-  [5.0,      "#f46d43", "1% to 5%"],
-  [15.0,     "#d73027", "5% to 15%"],
-  [Infinity, "#7f0000", "15% or more"],
-];
+// Sliding colour scale. A county's % out is placed between 0 and the top of the
+// scale, and its colour is blended smoothly between these stops.
+//   "fixed": top = 100%  (deep red only when nearly everyone is out)
+//   "auto":  top = the worst county in the state you're viewing
+const RAMP = ["#fff1b8", "#fdb863", "#f46d43", "#d73027", "#7f0000"];
+const NO_OUTAGES = "#e8f0e8";
 const NO_DATA = "#cfcfcf";
+let scaleMode = "fixed";
+let scaleMax = 100;
 
 const UTIL_NAMES = {
   "PSEG": "PSE&G", "JCPL": "JCP&L", "ACE": "Atlantic City Electric", "ORU": "Orange & Rockland",
@@ -155,7 +160,14 @@ const STATE_NAMES = {
 // ---------------------------------------------------------------------------
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString("en-US");
-const colorFor = p => { for (const [lim, c] of SCALE) if (p <= lim) return c; return SCALE[SCALE.length - 1][1]; };
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+function rampColor(t) {
+  t = Math.max(0, Math.min(1, t)) * (RAMP.length - 1);
+  const i = Math.min(Math.floor(t), RAMP.length - 2), f = t - i;
+  const a = hex(RAMP[i]), b = hex(RAMP[i + 1]);
+  return "rgb(" + a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",") + ")";
+}
+const colorFor = p => p <= 0 ? NO_OUTAGES : rampColor(p / scaleMax);
 const pctLabel = p => (p > 0 && p < 0.01) ? "<0.01%" : p.toFixed(2) + "%";
 const inState = (rowState, sel) => sel === "ALL" || rowState === sel || (sel === "MD" && rowState === "DC");
 const bust = url => url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
@@ -209,12 +221,49 @@ L.tileLayer("https://{s}.basemap.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
 const legend = L.control({ position: "bottomright" });
 legend.onAdd = () => {
   const d = L.DomUtil.create("div", "legend");
-  d.innerHTML = "<b>Customers out</b><br>" +
-    SCALE.map(([, c, l]) => `<i style="background:${c}"></i>${l}`).join("<br>") +
-    `<br><i style="background:${NO_DATA}"></i>No data`;
+  d.id = "legend";
+  L.DomEvent.disableClickPropagation(d);
   return d;
 };
 legend.addTo(map);
+
+const niceNum = v => v === 0 ? "0" : v >= 10 ? Math.round(v) + "" : v >= 1 ? v.toFixed(1).replace(/\.0$/, "") : v.toFixed(2);
+function renderLegend() {
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => niceNum(f * scaleMax) + "%");
+  const steps = 20, stops = [];
+  for (let i = 0; i <= steps; i++) stops.push(`${rampColor(i / steps)} ${i * 100 / steps}%`);
+  $("legend").innerHTML = `
+    <b>% of customers out</b>
+    <div class="ramp" style="background:linear-gradient(to right, ${stops.join(",")})"></div>
+    <div class="ticks">${ticks.map(t => `<span>${t}</span>`).join("")}</div>
+    <div><i style="background:${NO_OUTAGES}"></i>No outages &nbsp; <i style="background:${NO_DATA}"></i>No data</div>
+    <div class="modes">
+      <button data-mode="fixed" class="${scaleMode === "fixed" ? "on" : ""}">0–100%</button>
+      <button data-mode="auto" class="${scaleMode === "auto" ? "on" : ""}">Relative</button>
+    </div>
+    <div class="muted" style="font-size:11px">${scaleMode === "auto"
+      ? "Darkest = worst county in this view"
+      : "Darkest = 100% of customers out"}</div>`;
+  $("legend").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    scaleMode = b.dataset.mode;
+    recolor();
+  }));
+}
+
+// Work out the top of the scale, then repaint the map and legend.
+function recolor() {
+  if (scaleMode === "auto") {
+    const sel = $("stateSel").value;
+    const worst = Math.max(0, ...Object.values(byFips)
+      .filter(r => inState(r.state, sel) && +r.customers_served > 0)
+      .map(r => parseFloat(r.pct_out) || 0));
+    scaleMax = Math.max(worst, 0.1);   // keep tiny outages from all looking deep red
+  } else {
+    scaleMax = 100;
+  }
+  if (countyLayer) countyLayer.setStyle(styleFor);
+  renderLegend();
+}
 
 let countyLayer = null;
 let shapes = null;           // region_counties.geojson
@@ -227,7 +276,7 @@ function styleFor(feature) {
   const sel = $("stateSel").value;
   const dim = !inState(feature.properties.state, sel);
   let fill = NO_DATA;
-  if (row) fill = colorFor(parseFloat(row.pct_out) || 0);
+  if (row && +row.customers_served > 0) fill = colorFor(parseFloat(row.pct_out) || 0);
   return {
     fillColor: fill, fillOpacity: dim ? 0.25 : 0.8,
     color: "#555", weight: dim ? 0.3 : 0.8, opacity: dim ? 0.4 : 0.9,
@@ -237,7 +286,7 @@ function styleFor(feature) {
 function tooltipFor(feature) {
   const p = feature.properties, row = byFips[p.fips];
   let html = `<b>${p.name} County, ${p.state}</b><br>`;
-  if (!row) return html + "No data";
+  if (!row || !(+row.customers_served > 0)) return html + "No data (utility feed down or not covered)";
   const out = +row.customers_out || 0, served = +row.customers_served || 0;
   html += `${fmt(out)} out of ${fmt(served)} customers (${pctLabel(parseFloat(row.pct_out) || 0)})`;
   if (row.utilities) html += `<br><span style="color:#667085">${row.utilities.split("|").map(u => UTIL_NAMES[u] || u).join(", ")}</span>`;
@@ -253,8 +302,21 @@ function drawCounties() {
       layer.bindTooltip(() => tooltipFor(f), { sticky: true });
       layer.on("mouseover", () => layer.setStyle({ weight: 2.2, color: "#111" }));
       layer.on("mouseout", () => countyLayer.resetStyle(layer));
+      // Clicking a county in another state switches the page to that state.
+      layer.on("click", () => {
+        const st = f.properties.state === "DC" ? "MD" : f.properties.state;
+        if ($("stateSel").value !== st) setState(st);
+      });
     },
   }).addTo(map);
+}
+
+function setState(st) {
+  $("stateSel").value = st;
+  recolor();
+  zoomToState(st);
+  renderStats();
+  renderUtilities();
 }
 
 function zoomToState(sel) {
@@ -326,7 +388,7 @@ async function loadData(force = false) {
       lastStamp = stamp;
       latestTime = stamp ? new Date(stamp) : null;
       byFips = Object.fromEntries(rows.map(r => [r.fips, r]));
-      if (countyLayer) countyLayer.setStyle(styleFor);
+      recolor();
       renderStats();
 
       // Feed status for the same run, from that month's runs.csv.
@@ -359,14 +421,10 @@ async function start() {
   }
   await loadData(true);
   drawCounties();
+  recolor();
   zoomToState($("stateSel").value);
 
-  $("stateSel").addEventListener("change", () => {
-    countyLayer.setStyle(styleFor);
-    zoomToState($("stateSel").value);
-    renderStats();
-    renderUtilities();
-  });
+  $("stateSel").addEventListener("change", () => setState($("stateSel").value));
   $("refresh").addEventListener("click", () => loadData(true));
   setInterval(loadData, CHECK_EVERY_MS);
   setInterval(renderUpdated, 30 * 1000);
