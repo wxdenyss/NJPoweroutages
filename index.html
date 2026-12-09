@@ -1,8 +1,377 @@
 <!DOCTYPE html>
-<html>
-<head><title>NJ Power Outages</title></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NJ &amp; Northeast Power Outages</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1d2330; --muted: #667085;
+    --line: #e3e6eb; --accent: #d73027; --ok: #2e7d32; --bad: #c62828;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 18px 20px 10px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 22px; margin: 0; }
+  h1 span { color: var(--accent); }
+  .status { color: var(--muted); font-size: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); display: inline-block; }
+  .dot.stale { background: #f9a825; }
+  button, select { font: inherit; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+  button:hover { background: #eef1f5; }
+  main { padding: 0 20px 24px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) 340px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .stats { grid-column: 1 / -1; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .stat, .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .stat { padding: 12px 14px; }
+  .stat .n { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .l { color: var(--muted); font-size: 13px; }
+  #map { height: 560px; border-radius: 12px; border: 1px solid var(--line); }
+  @media (max-width: 900px) { #map { height: 420px; } }
+  .side { display: flex; flex-direction: column; gap: 16px; }
+  .panel { padding: 12px 14px; }
+  .panel h2 { font-size: 15px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 5px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #f3f5f8; }
+  .util { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+  .util:last-child { border-bottom: 0; }
+  .util .bad { color: var(--bad); font-weight: 600; }
+  .util .ok { color: var(--ok); }
+  .legend { background: var(--card); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+  .legend i { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; margin-right: 6px; border: 1px solid #0002; border-radius: 3px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .err { background: #fdecea; color: #8a1c1c; border: 1px solid #f5c2c0; padding: 10px 14px; border-radius: 10px; grid-column: 1 / -1; display: none; }
+  footer { padding: 0 20px 24px; color: var(--muted); font-size: 12px; }
+  footer a { color: inherit; }
+</style>
+</head>
 <body>
-  <h1>NJ Power Outages</h1>
-  <p>Coming soon.</p>
+
+<header>
+  <h1>⚡ Power Outages <span id="regionName">· New Jersey</span></h1>
+  <div class="status">
+    <span class="dot" id="dot"></span>
+    <span id="updated">Loading…</span>
+    <select id="stateSel" aria-label="Choose a state">
+      <option value="ALL">All states</option>
+      <option value="NJ" selected>New Jersey</option>
+      <option value="NY">New York</option>
+      <option value="PA">Pennsylvania</option>
+      <option value="MD">Maryland &amp; DC</option>
+      <option value="DE">Delaware</option>
+      <option value="CT">Connecticut</option>
+      <option value="RI">Rhode Island</option>
+      <option value="MA">Massachusetts</option>
+      <option value="VT">Vermont</option>
+      <option value="NH">New Hampshire</option>
+      <option value="ME">Maine</option>
+    </select>
+    <button id="refresh">Refresh now</button>
+  </div>
+</header>
+
+<main>
+  <div class="err" id="err"></div>
+
+  <section class="stats">
+    <div class="stat"><div class="n" id="sOut">–</div><div class="l">Customers without power</div></div>
+    <div class="stat"><div class="n" id="sPct">–</div><div class="l">Of customers served</div></div>
+    <div class="stat"><div class="n" id="sCounties">–</div><div class="l">Counties with outages</div></div>
+    <div class="stat"><div class="n" id="sUtils">–</div><div class="l">Utilities reporting</div></div>
+  </section>
+
+  <div id="map"></div>
+
+  <div class="side">
+    <div class="panel">
+      <h2>Most affected counties</h2>
+      <table>
+        <thead><tr><th>County</th><th class="num">Out</th><th class="num">%</th></tr></thead>
+        <tbody id="topBody"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Utility feeds <span class="muted" id="utilSummary"></span></h2>
+      <div id="utilList"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Counts come from each utility's public outage map, collected by this repo's workflow and grouped by county.
+  The page checks for new data every 2 minutes. Gray counties have no data.
+  <a href="https://github.com/wxdenyss/NJPoweroutages">Source &amp; history</a>
+</footer>
+
+<script>
+// ---------------------------------------------------------------------------
+// Settings
+// ---------------------------------------------------------------------------
+const CHECK_EVERY_MS = 2 * 60 * 1000;     // how often the page looks for new data
+const STALE_AFTER_MIN = 45;                // data older than this gets a yellow dot
+
+// Same colour scale as poll_outages.py (MAP_SCALE), so the site matches the SVG maps.
+const SCALE = [
+  [0.0,      "#e8f0e8", "No outages"],
+  [0.1,      "#fde9a9", "Under 0.1%"],
+  [1.0,      "#fdb863", "0.1% to 1%"],
+  [5.0,      "#f46d43", "1% to 5%"],
+  [15.0,     "#d73027", "5% to 15%"],
+  [Infinity, "#7f0000", "15% or more"],
+];
+const NO_DATA = "#cfcfcf";
+
+const UTIL_NAMES = {
+  "PSEG": "PSE&G", "JCPL": "JCP&L", "ACE": "Atlantic City Electric", "ORU": "Orange & Rockland",
+  "PECO": "PECO", "PPL": "PPL", "FE-PA": "FirstEnergy PA", "BGE": "BGE", "PEPCO": "Pepco",
+  "DPL": "Delmarva", "FE-MD": "Potomac Edison", "CONED": "Con Edison", "NGRID-NY": "National Grid NY",
+  "PSEGLI": "PSEG Long Island", "CHGE": "Central Hudson", "NGRID-MA": "National Grid MA",
+  "EVERSOURCE": "Eversource", "RIE": "Rhode Island Energy", "GMP": "Green Mountain Power",
+  "VERSANT": "Versant Power",
+};
+const UTIL_STATES = {
+  "PSEG": ["NJ"], "JCPL": ["NJ"], "ACE": ["NJ"], "ORU": ["NJ", "NY"], "PECO": ["PA"], "PPL": ["PA"],
+  "FE-PA": ["PA"], "BGE": ["MD"], "PEPCO": ["MD", "DC"], "DPL": ["DE", "MD"], "FE-MD": ["MD"],
+  "CONED": ["NY"], "NGRID-NY": ["NY"], "PSEGLI": ["NY"], "CHGE": ["NY"], "NGRID-MA": ["MA"],
+  "EVERSOURCE": ["CT", "MA", "NH"], "RIE": ["RI"], "GMP": ["VT"], "VERSANT": ["ME"],
+};
+const STATE_NAMES = {
+  ALL: "Northeast & Mid-Atlantic", NJ: "New Jersey", NY: "New York", PA: "Pennsylvania",
+  MD: "Maryland & DC", DE: "Delaware", CT: "Connecticut", RI: "Rhode Island",
+  MA: "Massachusetts", VT: "Vermont", NH: "New Hampshire", ME: "Maine",
+};
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const colorFor = p => { for (const [lim, c] of SCALE) if (p <= lim) return c; return SCALE[SCALE.length - 1][1]; };
+const pctLabel = p => (p > 0 && p < 0.01) ? "<0.01%" : p.toFixed(2) + "%";
+const inState = (rowState, sel) => sel === "ALL" || rowState === sel || (sel === "MD" && rowState === "DC");
+const bust = url => url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+
+// Small CSV parser that handles quoted fields.
+function parseCSV(text) {
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') q = false;
+      else field += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(field); field = ""; }
+    else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); field = "";
+      if (row.length > 1 || row[0] !== "") rows.push(row);
+      row = [];
+    } else field += ch;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() || [];
+  return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+}
+
+async function getText(url) {
+  const r = await fetch(bust(url), { cache: "no-store" });
+  if (!r.ok) throw new Error(`${url} returned ${r.status}`);
+  return r.text();
+}
+
+function timeAgo(date) {
+  const min = Math.round((Date.now() - date) / 60000);
+  if (min < 1) return "just now";
+  if (min < 60) return `${min} min ago`;
+  const h = Math.floor(min / 60), m = min % 60;
+  return `${h} hr${h > 1 ? "s" : ""}${m ? ` ${m} min` : ""} ago`;
+}
+
+// ---------------------------------------------------------------------------
+// Map
+// ---------------------------------------------------------------------------
+const map = L.map("map", { zoomSnap: 0.25 });
+L.tileLayer("https://{s}.basemap.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+  maxZoom: 12,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+}).addTo(map);
+
+const legend = L.control({ position: "bottomright" });
+legend.onAdd = () => {
+  const d = L.DomUtil.create("div", "legend");
+  d.innerHTML = "<b>Customers out</b><br>" +
+    SCALE.map(([, c, l]) => `<i style="background:${c}"></i>${l}`).join("<br>") +
+    `<br><i style="background:${NO_DATA}"></i>No data`;
+  return d;
+};
+legend.addTo(map);
+
+let countyLayer = null;
+let shapes = null;           // region_counties.geojson
+let byFips = {};             // fips -> latest.csv row
+let latestTime = null;
+let lastStamp = "";
+
+function styleFor(feature) {
+  const row = byFips[feature.properties.fips];
+  const sel = $("stateSel").value;
+  const dim = !inState(feature.properties.state, sel);
+  let fill = NO_DATA;
+  if (row) fill = colorFor(parseFloat(row.pct_out) || 0);
+  return {
+    fillColor: fill, fillOpacity: dim ? 0.25 : 0.8,
+    color: "#555", weight: dim ? 0.3 : 0.8, opacity: dim ? 0.4 : 0.9,
+  };
+}
+
+function tooltipFor(feature) {
+  const p = feature.properties, row = byFips[p.fips];
+  let html = `<b>${p.name} County, ${p.state}</b><br>`;
+  if (!row) return html + "No data";
+  const out = +row.customers_out || 0, served = +row.customers_served || 0;
+  html += `${fmt(out)} out of ${fmt(served)} customers (${pctLabel(parseFloat(row.pct_out) || 0)})`;
+  if (row.utilities) html += `<br><span style="color:#667085">${row.utilities.split("|").map(u => UTIL_NAMES[u] || u).join(", ")}</span>`;
+  if (row.partial === "1") html += `<br><span style="color:#c62828">A utility here failed to report, so this may be low.</span>`;
+  return html;
+}
+
+function drawCounties() {
+  if (countyLayer) countyLayer.remove();
+  countyLayer = L.geoJSON(shapes, {
+    style: styleFor,
+    onEachFeature: (f, layer) => {
+      layer.bindTooltip(() => tooltipFor(f), { sticky: true });
+      layer.on("mouseover", () => layer.setStyle({ weight: 2.2, color: "#111" }));
+      layer.on("mouseout", () => countyLayer.resetStyle(layer));
+    },
+  }).addTo(map);
+}
+
+function zoomToState(sel) {
+  const layers = countyLayer.getLayers().filter(l => inState(l.feature.properties.state, sel));
+  if (layers.length) map.fitBounds(L.featureGroup(layers).getBounds(), { padding: [10, 10] });
+}
+
+// ---------------------------------------------------------------------------
+// Side panels and stats
+// ---------------------------------------------------------------------------
+function renderStats() {
+  const sel = $("stateSel").value;
+  $("regionName").textContent = "· " + STATE_NAMES[sel];
+  const rows = Object.values(byFips).filter(r => inState(r.state, sel));
+  let out = 0, served = 0, counties = 0;
+  for (const r of rows) {
+    const o = +r.customers_out || 0;
+    out += o; served += +r.customers_served || 0;
+    if (o > 0) counties++;
+  }
+  $("sOut").textContent = fmt(out);
+  $("sPct").textContent = served ? pctLabel(100 * out / served) : "–";
+  $("sCounties").textContent = `${counties} / ${rows.length}`;
+
+  const top = rows.filter(r => +r.customers_out > 0)
+    .sort((a, b) => b.customers_out - a.customers_out).slice(0, 12);
+  $("topBody").innerHTML = top.length
+    ? top.map(r => `<tr data-fips="${r.fips}"><td>${r.county}${sel === "ALL" ? ", " + r.state : ""}${r.partial === "1" ? " *" : ""}</td>` +
+        `<td class="num">${fmt(+r.customers_out)}</td><td class="num">${pctLabel(parseFloat(r.pct_out) || 0)}</td></tr>`).join("")
+    : `<tr><td colspan="3" class="muted">No outages reported right now 🎉</td></tr>`;
+
+  document.querySelectorAll("#topBody tr[data-fips]").forEach(tr => tr.addEventListener("click", () => {
+    const layer = countyLayer.getLayers().find(l => l.feature.properties.fips === tr.dataset.fips);
+    if (layer) { map.fitBounds(layer.getBounds(), { maxZoom: 9 }); layer.openTooltip(layer.getBounds().getCenter()); }
+  }));
+}
+
+let runRows = [];
+function renderUtilities() {
+  const sel = $("stateSel").value;
+  const list = runRows.filter(r => sel === "ALL" || (UTIL_STATES[r.utility] || []).some(s => inState(s, sel)));
+  const ok = runRows.filter(r => r.status === "ok").length;
+  $("sUtils").textContent = runRows.length ? `${ok} / ${runRows.length}` : "–";
+  $("utilSummary").textContent = list.length ? `${list.filter(r => r.status === "ok").length} of ${list.length} ok` : "";
+  $("utilList").innerHTML = list.length ? list.map(r => {
+    const name = UTIL_NAMES[r.utility] || r.utility;
+    return r.status === "ok"
+      ? `<div class="util"><span>${name}</span><span class="ok">${fmt(+r.customers_out || 0)} out</span></div>`
+      : `<div class="util" title="${(r.error || "").replace(/"/g, "&quot;")}"><span>${name}</span><span class="bad">Not reporting</span></div>`;
+  }).join("") : `<div class="muted">No feed status available.</div>`;
+}
+
+function renderUpdated() {
+  if (!latestTime) return;
+  const local = latestTime.toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  $("updated").textContent = `Data from ${local} ET (${timeAgo(latestTime)})`;
+  $("dot").classList.toggle("stale", (Date.now() - latestTime) / 60000 > STALE_AFTER_MIN);
+}
+
+// ---------------------------------------------------------------------------
+// Loading
+// ---------------------------------------------------------------------------
+async function loadData(force = false) {
+  $("refresh").textContent = "Checking…";
+  try {
+    const rows = parseCSV(await getText("data/latest.csv"));
+    const stamp = rows[0]?.timestamp_utc || "";
+    if (force || stamp !== lastStamp) {
+      lastStamp = stamp;
+      latestTime = stamp ? new Date(stamp) : null;
+      byFips = Object.fromEntries(rows.map(r => [r.fips, r]));
+      if (countyLayer) countyLayer.setStyle(styleFor);
+      renderStats();
+
+      // Feed status for the same run, from that month's runs.csv.
+      if (stamp) {
+        const [y, m] = stamp.split("-");
+        try {
+          const runs = parseCSV(await getText(`data/${y}/${m}/runs.csv`));
+          runRows = runs.filter(r => r.timestamp_utc === stamp);
+        } catch { runRows = []; }
+        renderUtilities();
+      }
+    }
+    renderUpdated();
+    $("err").style.display = "none";
+  } catch (e) {
+    $("err").textContent = "Couldn't load the latest data: " + e.message;
+    $("err").style.display = "block";
+  } finally {
+    $("refresh").textContent = "Refresh now";
+  }
+}
+
+async function start() {
+  try {
+    shapes = JSON.parse(await getText("region_counties.geojson"));
+  } catch (e) {
+    $("err").textContent = "Couldn't load the county map: " + e.message;
+    $("err").style.display = "block";
+    return;
+  }
+  await loadData(true);
+  drawCounties();
+  zoomToState($("stateSel").value);
+
+  $("stateSel").addEventListener("change", () => {
+    countyLayer.setStyle(styleFor);
+    zoomToState($("stateSel").value);
+    renderStats();
+    renderUtilities();
+  });
+  $("refresh").addEventListener("click", () => loadData(true));
+  setInterval(loadData, CHECK_EVERY_MS);
+  setInterval(renderUpdated, 30 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadData(); });
+}
+
+start();
+</script>
 </body>
 </html>
