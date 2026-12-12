@@ -288,3 +288,4 @@
 2026-12-12T13:45:19Z	RIE	GET https://outagemap.rienergy.com/OMAP/api/Omap/Outage/Tabular failed: Expecting value: line 1 column 1 (char 0)
 2026-12-12T14:00:26Z	RIE	GET https://outagemap.rienergy.com/OMAP/api/Omap/Outage/Tabular failed: Expecting value: line 1 column 1 (char 0)
 2026-12-12T14:15:16Z	RIE	GET https://outagemap.rienergy.com/OMAP/api/Omap/Outage/Tabular failed: Expecting value: line 1 column 1 (char 0)
+2026-12-12T14:30:21Z	RIE	GET https://outagemap.rienergy.com/OMAP/api/Omap/Outage/Tabular failed: Expecting value: line 1 column 1 (char 0)
