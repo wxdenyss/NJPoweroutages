@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="906" height="422" viewBox="0 0 906 422" font-family="Helvetica, Arial, sans-serif">
-<rect width="906" height="422" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="906" height="405" viewBox="0 0 906 405" font-family="Helvetica, Arial, sans-serif">
+<rect width="906" height="405" fill="#ffffff"/>
 <text x="20" y="32" font-size="22" font-weight="bold" fill="#222">Virginia power outages</text>
-<text x="20" y="55" font-size="13" fill="#555">Dec 12, 2026 05:15 AM ET · 210 customers out · feeds down: RIE</text>
-<path d="M311.4,181.3L314.1,178.9L316.5,179.2L316.1,183.5L313.0,184.3L311.4,181.3Z" fill="#fde9a9" stroke="#ffffff" stroke-width="0.6"><title>Waynesboro city, VA: 1 out of 12,563 (&lt;0.01%)</title></path>
+<text x="20" y="55" font-size="13" fill="#555">Dec 12, 2026 05:30 AM ET · 209 customers out · feeds down: RIE</text>
+<path d="M311.4,181.3L314.1,178.9L316.5,179.2L316.1,183.5L313.0,184.3L311.4,181.3Z" fill="#e8f0e8" stroke="#ffffff" stroke-width="0.6"><title>Waynesboro city, VA: 0 out of 12,563 (0.00%)</title></path>
 <path d="M397.3,287.3L399.5,287.4L400.2,289.7L397.3,290.4L397.3,287.3Z" fill="#e8f0e8" stroke="#ffffff" stroke-width="0.6"><title>Emporia city, VA: 0 out of 2,599 (0.00%)</title></path>
 <path d="M284.7,206.9L287.7,205.5L288.2,206.7L285.3,210.6L284.7,206.9Z" fill="#e8f0e8" stroke="#ffffff" stroke-width="0.6"><title>Buena Vista city, VA: 0 out of 3,382 (0.00%)</title></path>
 <path d="M287.1,300.8L279.4,300.8L280.0,298.0L276.3,295.9L277.4,294.8L282.3,296.1L283.8,292.8L285.8,295.6L287.7,296.1L289.5,298.6L287.6,298.4L287.1,300.8Z" fill="#cfcfcf" stroke="#ffffff" stroke-width="0.6"><title>Danville city, VA: no data</title></path>
@@ -152,5 +152,4 @@
 <rect x="576" y="337" width="10" height="10" fill="#fde9a9"/><text x="592" y="347" font-size="12" fill="#333">Colonial Heights city, VA</text><text x="826" y="347" font-size="12" fill="#333" text-anchor="end">1</text><text x="886" y="347" font-size="12" fill="#333" text-anchor="end">0.01</text>
 <rect x="576" y="354" width="10" height="10" fill="#fde9a9"/><text x="592" y="364" font-size="12" fill="#333">Halifax, VA</text><text x="826" y="364" font-size="12" fill="#333" text-anchor="end">1</text><text x="886" y="364" font-size="12" fill="#333" text-anchor="end">&lt;0.01</text>
 <rect x="576" y="371" width="10" height="10" fill="#fde9a9"/><text x="592" y="381" font-size="12" fill="#333">Henrico, VA</text><text x="826" y="381" font-size="12" fill="#333" text-anchor="end">1</text><text x="886" y="381" font-size="12" fill="#333" text-anchor="end">&lt;0.01</text>
-<rect x="576" y="388" width="10" height="10" fill="#fde9a9"/><text x="592" y="398" font-size="12" fill="#333">Waynesboro city, VA</text><text x="826" y="398" font-size="12" fill="#333" text-anchor="end">1</text><text x="886" y="398" font-size="12" fill="#333" text-anchor="end">&lt;0.01</text>
 </svg>
